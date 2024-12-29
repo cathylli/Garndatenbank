@@ -25,9 +25,9 @@ Zu Beginn werden DROP-Befehle zum Löschen möglicher bereits vorhandener Tabell
 
 Ist nun die Datenbank mit Sicherheit bereinigt, können die Tabellen erstellt werden. Damit die Dump-File ohne Komplikationen durchlaufen werden kann, spielt die Reihenfolge der CREATE-Befehle eine entscheidende Rolle. So können Tabellen, die andere Tabellen referenzieren, erst dann erstellt werden, wenn die referenzierten Tabellen existieren.
 
-[Bild]
-[Bild]
-[Bild]
+![Create-Table-Befehle-1](sources/Create-Table-1.png)
+![Create-Table-Befehle-2](sources/Create-Table-2.png)
+![Create-Table-Befehle-3](sources/Create-Table-3.png)
 
 ### 2.3.1 Constraints
 
