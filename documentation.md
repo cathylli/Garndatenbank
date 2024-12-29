@@ -62,7 +62,7 @@ Bei der Generierung der Datensätze wurden ChatGPT die CREATE-Befehle mitgegeben
   
 _Generiere mir 100 realistische Datensätze für Hersteller._
 
-[Bild]
+![Hersteller1](sources/Hersteller1.png)
 
 Um die Datensätze weiter einzugrenzen, sollte es sich auf deutsche Hersteller beschränken.
   
