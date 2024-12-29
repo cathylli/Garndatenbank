@@ -20,7 +20,12 @@ Wichtig für die Migration oder Sicherung einer Datenbank ist das Erstellen eine
 Für die Garndatenbank wurden keine Tools, wie pg_dump oder Ähnliches zur Erstellung der Dump-File verwendet. Lediglich die Generierung der Datensätze, demzufolge der INSERT-Befehle, wurden mit Hilfe von ChatGPT erstellt.
 Zu Beginn werden DROP-Befehle zum Löschen möglicher bereits vorhandener Tabellen ausgeführt. Diese stellen sicher, dass beim Erstellen von Tabellen keine Fehlermeldungen auftauchen, falls diese bereits existieren.
 
-[Drop-Table-Befehle]: (sources/Drop-Table-Befehle.jpg)
+<img 
+  src="sources/Drop-Table-Befehle.png" 
+  alt="Grundlegende Beschreibung"
+  aria-label="Detaillierte Beschreibung des Diagramms und seiner Bedeutung"
+>
+
 
 Ist nun die Datenbank mit Sicherheit bereinigt, können die Tabellen erstellt werden. Damit die Dump-File ohne Komplikationen durchlaufen werden kann, spielt die Reihenfolge der CREATE-Befehle eine entscheidende Rolle. So können Tabellen, die andere Tabellen referenzieren, erst dann erstellt werden, wenn die referenzierten Tabellen existieren.
 
