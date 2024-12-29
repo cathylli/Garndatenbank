@@ -10,7 +10,7 @@ Die Garndatenbank dient dem Zweck passende Anleitungen in Abhängigkeit gewünsc
 
 ## Projektgruppe
 
-Lisa Ayimah
-Ngoc Anh Anna Tran
-Mariia Lamberg
-Catharina Hoppensack
+Lisa Ayimah  
+Ngoc Anh Anna Tran  
+Mariia Lamberg  
+Catharina Hoppensack  
