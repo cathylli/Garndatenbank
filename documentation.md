@@ -16,4 +16,89 @@
 
 ## 2.3 SQL-Dump File
 
+Wichtig für die Migration oder Sicherung einer Datenbank ist das Erstellen eines sogenannten Dump-Files. Es enthält SQL-Statements, die die Datenbank in der Form zum Zeitpunkt der Erstellung des Dump-Files festhält. Mit Ausführen der Statements, lässt sie sich so immer wieder neu erstellen (postgresql  n.d.).
+Für die Garndatenbank wurden keine Tools, wie pg_dump oder Ähnliches zur Erstellung der Dump-File verwendet. Lediglich die Generierung der Datensätze, demzufolge der INSERT-Befehle, wurden mit Hilfe von ChatGPT erstellt.
+Zu Beginn werden DROP-Befehle zum Löschen möglicher bereits vorhandener Tabellen ausgeführt. Diese stellen sicher, dass beim Erstellen von Tabellen keine Fehlermeldungen auftauchen, falls diese bereits existieren.
 
+[Bild]
+
+Ist nun die Datenbank mit Sicherheit bereinigt, können die Tabellen erstellt werden. Damit die Dump-File ohne Komplikationen durchlaufen werden kann, spielt die Reihenfolge der CREATE-Befehle eine entscheidende Rolle. So können Tabellen, die andere Tabellen referenzieren, erst dann erstellt werden, wenn die referenzierten Tabellen existieren.
+
+[Bild]
+[Bild]
+[Bild]
+
+### 2.3.1 Constraints
+
+SQL-Constraints dienen dazu, fehlerhafte Eingaben zu vermeiden, indem Regeln zur Überprüfung der Eingabe in den CREATE-Befehlen eingeführt werden (Fachoberschule IT n.d.). In der Tabelle Anleitung wird beispielsweise mit dem Check-Contraint sichergestellt, dass in der Spalte Technik keine weiteren Eingaben als ‚stricken‘ und ‚haekeln‘ erlaubt sind. Dadurch werden ebenso Rechtschreib- und Tippfehler vermieden.
+
+[Bild]
+
+Darüber hinaus wird in dieser Tabelle der Spalte Schwierigkeitsgrad überprüft, dass nur Integer-Werte zwischen 1 und 5 gespeichert werden können.
+
+[Bild]
+
+In der Tabelle Benutzer sollen Benutzername und E-Mail einzigartig und eindeutig sein, also kein zweites Mal vorkommen dürfen. Dies wird durch den Zusatz UNIQUE sichergestellt. Ebenso dürfen die Felder nicht leer bleiben, was mit NOT NULL gekennzeichnet ist.
+
+[Bild]
+
+Gibt es Fremdschlüssel in Tabellen, muss das Verhalten bei Löschung dessen in der Referenztabelle geregelt sein. Wird beispielsweise ein Benutzer in der Datenbank gelöscht, auf den in der Projekt-Tabelle referenziert wird, wird durch ON DELETE CASCADE sichergestellt, dass dieser Datensatz auch in der Projekt-Tabelle gelöscht wird.
+
+[Bild]
+
+Weitere Constraints dieses Typs befinden sich in den Tabellen Herstellerfarbbezeichnung (Garn), Materialzusammensetzung (Garn), Garn_Nadelstärke (Garn), Anleitung_Garnempfehlung (Anleitung, Garn) und Projekt_Garn (Projekt).  
+Dies gilt nicht in der Projekt-Relation für das Löschen von Anleitungen. Existiert die Anleitung nicht mehr, wird die Spalte für Anleitung auf NULL gesetzt.
+
+[Bild]
+
+Ein weiterer Constraint dieses Typs befindet sich in der Tabelle Projekt_Garn (Farbbezeichnung). Wird ein Garn bzw. eine Herstellerfarbbezeichnung gelöscht, soll nicht das gesamte Projekt gelöscht werden.
+
+### 2.3.2 Erhebung der Datensätze
+
+Im nächsten Schritt werden die INSERT-Befehle zum Befüllen der Tabellen generiert. Die Datensätze sollten fiktiv, aber realistisch sein. Zur Erhebung dieser, wurde ChatGPT als Hilfsmittel herangezogen. Da zu diesem Zeitpunkt die Primärschlüssel noch als SERIAL, also automatisch hochzählend definiert wurden, generiert ChatGPT die Datensätze in den Beispielabbildungen, ohne diese anzugeben. Dies wurde im späteren Verlauf angepasst, da sonst eine fehlerfreie Funktionsweise der Dump-Files nicht gewährleistet ist. Die Primärschlüssel werden als SERIAL teilweise mit großen Sprüngen zwischen den Zahlen und zufällig zugewiesen, sodass beim Referenzieren in anderen Tabellen als Fremdschlüssel die Wahrscheinlichkeit groß ist, dass diese gar nicht existieren. Bei realen Datensätzen hätte dies darüber hinaus Inkonsistenzen und fehlerhafte Relationen zur Folge.
+  
+Bei der Generierung der Datensätze wurden ChatGPT die CREATE-Befehle mitgegeben, damit es die Struktur der Datenbank versteht. Ferner wurde für jede einzelne Tabelle ein Prompt formuliert, welcher Anweisungen zum Umfang und eventuellen Spezifikationen der Datensätze beinhaltete. So wurde beispielsweise angegeben, dass 100 Datensätze für die Hersteller-Tabelle generiert werden sollten.
+  
+_Generiere mir 100 realistische Datensätze für Hersteller._
+
+[Bild]
+
+Um die Datensätze weiter einzugrenzen, sollte es sich auf deutsche Hersteller beschränken.
+  
+_Wenn möglich, hätte ich gerne nur real existierende Hersteller aus Deutschland._
+
+[Bild]
+
+Falls ChatGPT nicht den Erwartungen entsprochen hat, wurde dies im nächsten Prompt korrigiert. Ein Beispiel hierfür ist die Generierung der Datensätze für die Farbgebung.
+  
+_Generiere mir Datensätze für die Farbgebungstabelle. Es sollten alle Farbgebungen abgedeckt werden._
+
+[Bild]
+
+_Bitte streiche die Spezifikationen mit hell und dunkel._
+
+[Bild]
+
+Bei der Erstellung der Herstellerfarbbezeichnungen sollte darauf geachtet werden, dass diese zu den Farbgebungen passen. Die Herstellerfarbbezeichnung „Olivengrønn“ darf beispielsweise nicht mit der Farbgebung „rot“ in Relation stehen. Dies war zu Beginn ein großes Problem. So wurde versucht, Fehler zu vermeiden, indem die CREATE- und INSERT-Befehle für die Farbgebungstabelle im Prompt für die Generierung der Herstellerfarbbezeichnungen mit angegeben wurden.
+  
+[Bild]
+
+In diesem Beispiel ist die Farbgebungs-ID 7 „lila“. Die Herstellerfarbbezeichnung „Olivegrün“ ergibt in dieser Relation keinen Sinn. Im nächsten Prompt wurde darauf hingewiesen. ChatGPT hat daher Herstellerfarbbezeichnungen gewählt, die identisch mit den Farbgebungsnamen waren.
+
+[Bild]
+
+Durch Angabe von Beispielen war es dann möglich, einigermaßen realistische und kreative Herstellerfarbbezeichnungen zu generieren.
+  
+_Ich möchte nicht, dass du dieselbe Farbbezeichnung wie in der Farbgebung-Tabelle benutzt. Du sollst dir Herstellerfarbbezeichnungen ausdenken, die realistisch sein könnten. Wenn eine Farbbezeichnung "düsterer Wald" sei, wäre die Farbgebung "grün", also mit der ID 4. Ein anderes Beispiel wäre "Schokolade" als Herstellerfarbbezeichnung. Die passende Farbgebung dazu wäre "braun" mit der ID 5._
+
+[Bild]
+
+Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlüssel in den INSERT-Befehlen ergänzt.
+  
+# 3 Datenbanknutzung
+
+## 3.1 Rollenkonzepte und Rechte
+
+## 3.2 Beispielabfragen und Views
+
+# Erweiterbarkeit und Erkenntnisse
