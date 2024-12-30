@@ -135,14 +135,14 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 >JOIN Garn ON Garn.Garn_id = Anleitung_Garnempfehlung.Garn 
 >JOIN Anleitung ON Anleitung_Garnempfehlung.Anleitung = Anleitung.Anleitung_id 
 >JOIN Hersteller ON Hersteller.Hersteller_id = Garn.Hersteller;
-
-**Beispielabfragen**  
->SELECT Garnname, Garnhersteller  
->FROM GarneFürAnleitung  
->WHERE Anleitung = 'Häkel-Socken für Kinder';
   
->SELECT * FROM GarneFürAnleitung WHERE Anleitung ILIKE '%schal%';
-
+**Beispielabfragen**  
+>>SELECT Garnname, Garnhersteller  
+>>FROM GarneFürAnleitung  
+>>WHERE Anleitung = 'Häkel-Socken für Kinder';
+  
+>>SELECT * FROM GarneFürAnleitung WHERE Anleitung ILIKE '%schal%';
+  
 **View 3**
 >CREATE VIEW GarnUebersicht AS  
 >SELECT g.garn_id, g.name AS Garnname, h.name AS Herstellername, g.preis, g.lauflänge   
