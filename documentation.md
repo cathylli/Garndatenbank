@@ -19,19 +19,19 @@
 
 # 1 Design und konzeptioneller Entwurf
 
-## 1.1 Anwendungsbereich
+## 1.1 Anwendungsbereich &nbsp;&nbsp;&nbsp;&nbsp; <small>Ngoc Anh Anna Tran</small>
 
-## 1.2 Motivation
+## 1.2 Motivation &nbsp;&nbsp;&nbsp;&nbsp; <small>Ngoc Anh Anna Tran</small>
 
-## 1.3 Anforderungserhebung
+## 1.3 Anforderungserhebung &nbsp;&nbsp;&nbsp;&nbsp; <small>Mariia Lamberg</small>
 
-## 1.4 ER-Diagramm und Kurzerläuterung
+## 1.4 ER-Diagramm und Kurzerläuterung &nbsp;&nbsp;&nbsp;&nbsp; <small>Mariia Lamberg</small>
 
 # 2 Implementierung
 
-## 2.1 Normalisierung
+## 2.1 Normalisierung &nbsp;&nbsp;&nbsp;&nbsp; <small>Lisa Ayimah</small>
 
-## 2.2 Relationsschema
+## 2.2 Relationsschema &nbsp;&nbsp;&nbsp;&nbsp; <small>Lisa Ayimah</small>
 
 ## 2.3 SQL-Dump File &nbsp;&nbsp;&nbsp;&nbsp; <small>Catharina Hoppensack</small>
 
@@ -119,9 +119,9 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
   
 # 3 Datenbanknutzung
 
-## 3.1 Rollenkonzepte und Rechte
+## 3.1 Rollenkonzepte und Rechte &nbsp;&nbsp;&nbsp;&nbsp; <small>Ngoc Anh Anna Tran und Catharina Hoppensack</small>
 
-## 3.2 Beispielabfragen und Views
+## 3.2 Beispielabfragen und Views &nbsp;&nbsp;&nbsp;&nbsp; <small>Ngoc Anh Anna Tran und Catharina Hoppensack</small>
 **View 1**
 >CREATE VIEW BenutzerOhneProjekt AS  
 >SELECT Benutzer_id, Benutzer.Vorname, Benutzer.Nachname, Benutzer.e_mail, Benutzer.benutzername  
