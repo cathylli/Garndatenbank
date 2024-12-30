@@ -140,10 +140,8 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 >SELECT Garnname, Garnhersteller 
 >FROM GarneFürAnleitung 
 >WHERE Anleitung = 'Häkel-Socken für Kinder';
-
- Yak Twist   | Atelier Zitron
- Yak Soft    | Langendorf & Keller
- Suri Alpaca | Prym
+  
+>SELECT * FROM GarneFürAnleitung WHERE Anleitung ILIKE '%schal%';
 
 # 4 Erweiterbarkeit und Erkenntnisse
 
