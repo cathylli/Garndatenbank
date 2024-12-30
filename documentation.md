@@ -33,7 +33,7 @@
 
 ## 2.2 Relationsschema
 
-## 2.3 SQL-Dump File <small>Das ist ein sehr kleiner Text.</small>
+## 2.3 SQL-Dump File <span style="font-size: 8px;">Das ist ein sehr kleiner Text.</span>
 
 Wichtig für die Migration oder Sicherung einer Datenbank ist das Erstellen eines sogenannten Dump-Files. Es enthält SQL-Statements, die die Datenbank in der Form zum Zeitpunkt der Erstellung des Dump-Files festhält. Mit Ausführen der Statements, lässt sie sich so immer wieder neu erstellen (Postgresql  n.d.).
 Für die Garndatenbank wurden keine Tools, wie pg_dump oder Ähnliches zur Erstellung der Dump-File verwendet, welche auf Basis einer existierenden Datenbank alle SQL-Statements zum Rekreieren dieser generiert. Lediglich die Datensätze, demzufolge die INSERT-Befehle, wurden mit Hilfe von ChatGPT erstellt.
