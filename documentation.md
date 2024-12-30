@@ -68,16 +68,16 @@ Gibt es Fremdschlüssel in Tabellen, muss das Verhalten bei Löschung dessen in 
 
 ![Constraint ON DELETE CASCADE](sources/Constraint-ON_DELETE_CASCADE.png)
 
-Weitere Constraints dieses Typs befinden sich in den Tabellen Herstellerfarbbezeichnung (Garn), Materialzusammensetzung (Garn), Garn_Nadelstärke (Garn), Anleitung_Garnempfehlung (Anleitung, Garn) und Projekt_Garn (Projekt).  
-Dies gilt nicht in der Projekt-Relation für das Löschen von Anleitungen. Existiert die Anleitung nicht mehr, wird die Spalte für Anleitung in der Projekt-Tabelle mit dem Constraint ON DELETE SET NULL auf NULL gesetzt.
+Weitere Constraints dieses Typs befinden sich in den Tabellen _Herstellerfarbbezeichnung_ (Garn), _Materialzusammensetzung_ (Garn), _Garn_Nadelstärke_ (Garn), _Anleitung_Garnempfehlung_ (Anleitung, Garn) und _Projekt_Garn_ (Projekt).  
+Dies gilt nicht in der Projekt-Relation für das Löschen von Anleitungen. Existiert eine Anleitung nicht mehr, wird mit dem Constraint ON DELETE SET NULL in der Spalte für Anleitung der Projekt-Tabelle der Wert auf NULL gesetzt.
 
 ![Constraint ON DELETE SET NULL](sources/Constraint-ON_DELETE_SET_NULL.png)
 
-Ein weiterer Constraint dieses Typs befindet sich in der Tabelle Projekt_Garn (Farbbezeichnung). Wird ein Garn bzw. eine Herstellerfarbbezeichnung gelöscht, soll nicht das gesamte Projekt gelöscht werden.
+Ein weiterer Constraint dieses Typs befindet sich in der Tabelle _Projekt_Garn_ (Farbbezeichnung). Wird ein Garn bzw. eine Herstellerfarbbezeichnung gelöscht, soll nicht das gesamte Projekt gelöscht werden.
 
 ### 2.3.2 Erhebung der Datensätze
 
-Im nächsten Schritt werden die INSERT-Befehle zum Befüllen der Tabellen generiert. Die Datensätze sollten fiktiv, aber realistisch sein. Zur Erhebung dieser wurde ChatGPT als Hilfsmittel herangezogen. Da zu diesem Zeitpunkt die Primärschlüssel noch als SERIAL, also automatisch hochzählend definiert wurden, generiert ChatGPT die Datensätze in den Beispielabbildungen, ohne diese anzugeben. Dies wurde im späteren Verlauf angepasst, da sonst eine fehlerfreie Funktionsweise der Dump-Files nicht gewährleistet ist. Die Primärschlüssel werden als SERIAL teilweise mit großen Sprüngen zwischen den Zahlen und zufällig zugewiesen, sodass beim Referenzieren in anderen Tabellen als Fremdschlüssel die Wahrscheinlichkeit groß ist, dass diese gar nicht existieren. Bei realen Datensätzen hätte dies darüber hinaus Inkonsistenzen und fehlerhafte Relationen zur Folge.
+Im nächsten Schritt werden die INSERT-Befehle zum Befüllen der Tabellen generiert. Die Datensätze sollten fiktiv, aber realistisch sein. Zur Erstellung dieser wurde ChatGPT als Hilfsmittel herangezogen. Zu diesem Zeitpunkt waren die Primärschlüssel noch als SERIAL definiert, also automatisch hochzählend. Daher generierte ChatGPT die Datensätze in den Beispielabbildungen ohne die Primärschlüssel  anzugeben. Dies wurde im späteren Verlauf angepasst, da andernfalls eine fehlerfreie Funktionsweise der Dump-Files nicht gewährleistet ist. Die Primärschlüssel werden als SERIAL teilweise mit großen Zahlensprüngen und zufällig zugewiesen, sodass beim Referenzieren in anderen Tabellen als Fremdschlüssel die Wahrscheinlichkeit groß ist, dass diese gar nicht existieren. Bei realen Datensätzen hätte dies Inkonsistenzen und fehlerhafte Relationen zur Folge.
   
 Bei der Generierung der Datensätze wurden ChatGPT die CREATE-Befehle mitgegeben, damit es die Struktur der Datenbank versteht. Ferner wurde für jede einzelne Tabelle ein Prompt formuliert, welcher Anweisungen zum Umfang und eventuellen Spezifikationen der Datensätze beinhaltete. So wurde beispielsweise angegeben, dass 100 Datensätze für die Hersteller-Tabelle generiert werden sollten.
   
@@ -105,7 +105,7 @@ Bei der Erstellung der Herstellerfarbbezeichnungen sollte darauf geachtet werden
   
 ![Farbgebungen falsch](sources/HF-falsch.png)
 
-In diesem Beispiel ist die Farbgebungs-ID 7 „lila“. Die Herstellerfarbbezeichnung „Olivegrün“ ergibt in dieser Relation keinen Sinn. Im nächsten Prompt wurde darauf hingewiesen. ChatGPT hat daher Herstellerfarbbezeichnungen gewählt, die identisch mit den Farbgebungsnamen waren.
+In diesem Beispiel ist die Farbgebungs-ID 7 „lila“. Die Herstellerfarbbezeichnung „Olivegrün“ ergibt in dieser Relation keinen Sinn. Im nächsten Prompt wurde auf das Problem hingewiesen. ChatGPT hat daher Herstellerfarbbezeichnungen gewählt, die identisch mit den Farbgebungsnamen waren.
 
 ![Herstellerfarbbezeichnung identisch wie Farbgebung](sources/HF-identisch.png)
 
