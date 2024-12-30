@@ -143,6 +143,13 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
   
 >SELECT * FROM GarneFürAnleitung WHERE Anleitung ILIKE '%schal%';
 
+**View 3**
+>CREATE VIEW GarnUebersicht AS 
+>SELECT g.garn_id, g.name AS Garnname, h.name AS Herstellername, g.preis, g.lauflänge 
+>FROM Garn g 
+>JOIN Hersteller h ON g.Hersteller = h.Hersteller_id 
+>ORDER BY h.Name, g.Name;
+
 # 4 Erweiterbarkeit und Erkenntnisse
 
 # Quellen
