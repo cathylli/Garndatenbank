@@ -8,7 +8,11 @@
   - [2.1 Normalisierung](#2.1-normalisierung)
   - [2.2 Relationsschema](#2.2-relationsschema)
   - [2.3 SQL-Dump File](#2.3-sql\-dump-file)
+    - [2.3.1 Constraints](#2.3.1-constraints)
+    - [2.3.2 Erhebung der Datensätze](#2.3.2-ergebung-der-datensätze)
 - [3 Datenbanknutzung](#3-datenbanknutzung)
+  - [3.1 Rollenkonzepte und Rechte](#3.1-rollenkonzepte-und-rechte)
+  - [3.2 Beispielabfragen und Views](#3.2-beispielabfragen-und-views)
 - [4 Erweiterbarkeit und Erkenntnisse](#4-erweiterbarkeit-und-erkenntnisse)
 - [Quellen](#quellen)
 
