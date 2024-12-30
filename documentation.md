@@ -33,11 +33,8 @@
 
 ## 2.2 Relationsschema
 
-## 2.3 SQL-Dump File <html>
-<body>
-  <p style="font-size: 6px;">Catharina Hoppensack.</p>
-</body>
-</html>
+## 2.3 SQL-Dump File <span style="color: gray; font-size: small;">Das ist grauer und kleiner Text.</span>
+
 
 
 Wichtig für die Migration oder Sicherung einer Datenbank ist das Erstellen eines sogenannten Dump-Files. Es enthält SQL-Statements, die die Datenbank in der Form zum Zeitpunkt der Erstellung des Dump-Files festhält. Mit Ausführen der Statements, lässt sie sich so immer wieder neu erstellen (Postgresql  n.d.).
