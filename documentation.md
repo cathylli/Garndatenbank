@@ -122,10 +122,28 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 ## 3.1 Rollenkonzepte und Rechte
 
 ## 3.2 Beispielabfragen und Views
+**View 1**
 >CREATE VIEW BenutzerOhneProjekt AS  
 >SELECT Benutzer_id, Benutzer.Vorname, Benutzer.Nachname, Benutzer.e_mail, Benutzer.benutzername  
 >FROM Benutzer  
 >LEFT JOIN Projekt ON Benutzer.Benutzer_id = Projekt.Benutzer WHERE Projekt.Projekt_id IS NULL;  
+  
+**View 2**  
+>CREATE VIEW GarneFürAnleitung AS 
+>SELECT Anleitung.Titel AS Anleitung, Hersteller.Name AS Garnhersteller, Garn.Name AS Garnname 
+>FROM Anleitung_Garnempfehlung 
+>JOIN Garn ON Garn.Garn_id = Anleitung_Garnempfehlung.Garn 
+>JOIN Anleitung ON Anleitung_Garnempfehlung.Anleitung = Anleitung.Anleitung_id 
+>JOIN Hersteller ON Hersteller.Hersteller_id = Garn.Hersteller;
+
+**Beispielabfragen**  
+>SELECT Garnname, Garnhersteller 
+>FROM GarneFürAnleitung 
+>WHERE Anleitung = 'Häkel-Socken für Kinder';
+
+ Yak Twist   | Atelier Zitron
+ Yak Soft    | Langendorf & Keller
+ Suri Alpaca | Prym
 
 # 4 Erweiterbarkeit und Erkenntnisse
 
