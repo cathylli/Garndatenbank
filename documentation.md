@@ -1,30 +1,21 @@
 ## Inhalt
 - [1 Design und konzeptioneller Entwurf](#1-design-und-konzeptioneller-entwurf)
-  - [1.1 Anwendungsbereich](#1.1-anwendungsbereich)
-  - [1.2 Motivation](#1.2-motivation)
-  - [1.3 Anforderungserhebung](#1.3 anforderungserhebung)
-  - [1.4 ER-Diagramm und Kurzerläuterung](#1.4 er\-diagramm-und-kurzerläuterung)
+  - [1.1 Anwendungsbereich](#11-anwendungsbereich)
+  - [1.2 Motivation](#12-motivation)
+  - [1.3 Anforderungserhebung](#13 anforderungserhebung)
+  - [1.4 ER-Diagramm und Kurzerläuterung](#14 er\-diagramm-und-kurzerläuterung)
 - [2 Implementierung](#2-implementierung)
-  - [2.1 Normalisierung](#2.1-normalisierung)
-  - [2.2 Relationsschema](#2.2-relationsschema)
-  - [2.3 SQL-Dump File](#2.3-sql\-dump-file)
-    - [2.3.1 Constraints](#2.3.1-constraints)
-    - [2.3.2 Erhebung der Datensätze](#2.3.2-ergebung-der-datensätze)
+  - [2.1 Normalisierung](#21-normalisierung)
+  - [2.2 Relationsschema](#22-relationsschema)
+  - [2.3 SQL-Dump File](#23-sql\-dump-file)
+    - [2.3.1 Constraints](#231-constraints)
+    - [2.3.2 Erhebung der Datensätze](#232-ergebung-der-datensätze)
 - [3 Datenbanknutzung](#3-datenbanknutzung)
-  - [3.1 Rollenkonzepte und Rechte](#3.1-rollenkonzepte-und-rechte)
-  - [3.2 Beispielabfragen und Views](#3.2-beispielabfragen-und-views)
+  - [3.1 Rollenkonzepte und Rechte](#31-rollenkonzepte-und-rechte)
+  - [3.2 Beispielabfragen und Views](#32-beispielabfragen-und-views)
 - [4 Erweiterbarkeit und Erkenntnisse](#4-erweiterbarkeit-und-erkenntnisse)
 - [Quellen](#quellen)
 
-
-
-## Inhalt  
-[1 Design und konzeptioneller Entwurf](#1-design-und-konzeptioneller-entwurf)  
-  [1.1 Anwendungsbereich](#1.1-anwendungsbereich)
-[2 Implementierung](#2-implementierung)  
-[3 Datenbanknutzung](#3-datenbanknutzung)  
-[4 Erweiterbarkeit und Erkenntnisse](#4-erweiterbarkeit-und-erkenntnisse)  
-[Quellen](#quellen)
 
 # 1 Design und konzeptioneller Entwurf
 
