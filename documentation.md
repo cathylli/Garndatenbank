@@ -15,20 +15,17 @@
   <li><a href="#quellen">Quellen</a></li>
 </ul>
 
-<div style="border-radius: 10px; padding: 1em; background: lightgray; width: 100%; border: 1px solid gray;">
-    <div><strong>Beispiel eines Inhaltsverzeichnisses</strong></div>
-    <div style="text-indent: 0px;">1 Überschirft 1</div>
-    <div style="text-indent: 0px;">2 Überschrift 2</div>
-    <div style="text-indent: 20px;">2.1 Überschrift Gliederung 1.1</div>
-    <div style="text-indent: 20px;">2.2 Überschrift Gliederung 1.1</div>
-    <div style="text-indent: 40px;">2.2.1 Überschrift Gliederung 1.1.1</div>
-    <div style="text-indent: 40px;">2.2.2 Überschrift Gliederung 1.1.1</div>
-    <div style="text-indent: 40px;">2.2.3 Überschrift Gliederung 1.1.1</div>
-    <div style="text-indent: 20px;">2.3 Überschrift Gliederung 1.1</div>
-    <div style="text-indent: 20px;">2.4 Überschrift Gliederung 1.1</div>
-    <div style="text-indent: 0px;">3 Überschrift 3</div>
-    <div style="text-indent: 0px;">4 Überschrift 4</div>
-</div>
+## Inhalt
+- [1 Design und konzeptioneller Entwurf](#1-design-und-konzeptioneller-entwurf)
+  - [1.1 Ziele](#11-ziele)
+  - [1.2 Anforderungen](#12-anforderungen)
+- [2 Implementierung](#2-implementierung)
+  - [2.1 Technologische Grundlagen](#21-technologische-grundlagen)
+  - [2.2 Frameworks](#22-frameworks)
+- [3 Datenbanknutzung](#3-datenbanknutzung)
+- [4 Erweiterbarkeit und Erkenntnisse](#4-erweiterbarkeit-und-erkenntnisse)
+- [Quellen](#quellen)
+
 
 
 ## Inhalt  
