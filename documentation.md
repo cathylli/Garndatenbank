@@ -33,24 +33,24 @@ Ist nun die Datenbank mit Sicherheit bereinigt, können die Tabellen erstellt we
 
 SQL-Constraints dienen dazu, fehlerhafte Eingaben zu vermeiden, indem Regeln zur Überprüfung der Eingabe in den CREATE-Befehlen eingeführt werden (Fachoberschule IT n.d.). In der Tabelle Anleitung wird beispielsweise mit dem Check-Contraint sichergestellt, dass in der Spalte Technik keine weiteren Eingaben als ‚stricken‘ und ‚haekeln‘ erlaubt sind. Dadurch werden ebenso Rechtschreib- und Tippfehler vermieden.
 
-[Bild]
+![Constraint Check Technik IN](sources/Constraint-CHECK1.png)
 
 Darüber hinaus wird in dieser Tabelle der Spalte Schwierigkeitsgrad überprüft, dass nur Integer-Werte zwischen 1 und 5 gespeichert werden können.
 
-[Bild]
+![Constraint Check BETWEEN](sources/Constraint-CHECK2.png)
 
 In der Tabelle Benutzer sollen Benutzername und E-Mail einzigartig und eindeutig sein, also kein zweites Mal vorkommen dürfen. Dies wird durch den Zusatz UNIQUE sichergestellt. Ebenso dürfen die Felder nicht leer bleiben, was mit NOT NULL gekennzeichnet ist.
 
-[Bild]
+![Constraint UNIQUE](sources/Constraint-UNIQUE-NOTNULL.png)
 
 Gibt es Fremdschlüssel in Tabellen, muss das Verhalten bei Löschung dessen in der Referenztabelle geregelt sein. Wird beispielsweise ein Benutzer in der Datenbank gelöscht, auf den in der Projekt-Tabelle referenziert wird, wird durch ON DELETE CASCADE sichergestellt, dass dieser Datensatz auch in der Projekt-Tabelle gelöscht wird.
 
-[Bild]
+![Constraint ON DELETE CASCADE](sources/Constraint-ON_DELETE_CASCADE.png)
 
 Weitere Constraints dieses Typs befinden sich in den Tabellen Herstellerfarbbezeichnung (Garn), Materialzusammensetzung (Garn), Garn_Nadelstärke (Garn), Anleitung_Garnempfehlung (Anleitung, Garn) und Projekt_Garn (Projekt).  
 Dies gilt nicht in der Projekt-Relation für das Löschen von Anleitungen. Existiert die Anleitung nicht mehr, wird die Spalte für Anleitung auf NULL gesetzt.
 
-[Bild]
+![Constraint ON DELETE SET NULL](sources/Constraint-ON_DELETE_SET_NULL.png)
 
 Ein weiterer Constraint dieses Typs befindet sich in der Tabelle Projekt_Garn (Farbbezeichnung). Wird ein Garn bzw. eine Herstellerfarbbezeichnung gelöscht, soll nicht das gesamte Projekt gelöscht werden.
 
@@ -68,31 +68,31 @@ Um die Datensätze weiter einzugrenzen, sollte es sich auf deutsche Hersteller b
   
 _Wenn möglich, hätte ich gerne nur real existierende Hersteller aus Deutschland._
 
-[Bild]
+![Hersteller Deutschland](sources/Hersteller-DE.png)
 
 Falls ChatGPT nicht den Erwartungen entsprochen hat, wurde dies im nächsten Prompt korrigiert. Ein Beispiel hierfür ist die Generierung der Datensätze für die Farbgebung.
   
 _Generiere mir Datensätze für die Farbgebungstabelle. Es sollten alle Farbgebungen abgedeckt werden._
 
-[Bild]
+![Farbgebung 1](sources/Farbgebung1.png)
 
 _Bitte streiche die Spezifikationen mit hell und dunkel._
 
-[Bild]
+![Farbgebung aktualisiert](sources/Farbgebung2.png)
 
 Bei der Erstellung der Herstellerfarbbezeichnungen sollte darauf geachtet werden, dass diese zu den Farbgebungen passen. Die Herstellerfarbbezeichnung „Olivengrønn“ darf beispielsweise nicht mit der Farbgebung „rot“ in Relation stehen. Dies war zu Beginn ein großes Problem. So wurde versucht, Fehler zu vermeiden, indem die CREATE- und INSERT-Befehle für die Farbgebungstabelle im Prompt für die Generierung der Herstellerfarbbezeichnungen mit angegeben wurden.
   
-[Bild]
+![Farbgebungen falsch](sources/HF-falsch.png)
 
 In diesem Beispiel ist die Farbgebungs-ID 7 „lila“. Die Herstellerfarbbezeichnung „Olivegrün“ ergibt in dieser Relation keinen Sinn. Im nächsten Prompt wurde darauf hingewiesen. ChatGPT hat daher Herstellerfarbbezeichnungen gewählt, die identisch mit den Farbgebungsnamen waren.
 
-[Bild]
+![Herstellerfarbbezeichnung identisch wie Farbgebung](sources/HF-identisch.png)
 
 Durch Angabe von Beispielen war es dann möglich, einigermaßen realistische und kreative Herstellerfarbbezeichnungen zu generieren.
   
 _Ich möchte nicht, dass du dieselbe Farbbezeichnung wie in der Farbgebung-Tabelle benutzt. Du sollst dir Herstellerfarbbezeichnungen ausdenken, die realistisch sein könnten. Wenn eine Farbbezeichnung "düsterer Wald" sei, wäre die Farbgebung "grün", also mit der ID 4. Ein anderes Beispiel wäre "Schokolade" als Herstellerfarbbezeichnung. Die passende Farbgebung dazu wäre "braun" mit der ID 5._
 
-[Bild]
+![Herstellerfarbbezeichnung richtig](sources/HF-richtig.png)
 
 Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlüssel in den INSERT-Befehlen ergänzt.
   
