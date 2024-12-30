@@ -15,9 +15,21 @@
   <li><a href="#quellen">Quellen</a></li>
 </ul>
 
-<div style="text-indent:10px;">10px einzug</div>
-<div style="text-indent:20px;">20px einzug</div>
-<div style="text-indent:30px;">30px einzug</div>
+<div style="border-radius: 10px; padding: 1em; background: lightgray; width: 100%; border: 1px solid gray;">
+    <div><strong>Beispiel eines Inhaltsverzeichnisses</strong></div>
+    <div style="text-indent: 0px;">1 Überschirft 1</div>
+    <div style="text-indent: 0px;">2 Überschrift 2</div>
+    <div style="text-indent: 20px;">2.1 Überschrift Gliederung 1.1</div>
+    <div style="text-indent: 20px;">2.2 Überschrift Gliederung 1.1</div>
+    <div style="text-indent: 40px;">2.2.1 Überschrift Gliederung 1.1.1</div>
+    <div style="text-indent: 40px;">2.2.2 Überschrift Gliederung 1.1.1</div>
+    <div style="text-indent: 40px;">2.2.3 Überschrift Gliederung 1.1.1</div>
+    <div style="text-indent: 20px;">2.3 Überschrift Gliederung 1.1</div>
+    <div style="text-indent: 20px;">2.4 Überschrift Gliederung 1.1</div>
+    <div style="text-indent: 0px;">3 Überschrift 3</div>
+    <div style="text-indent: 0px;">4 Überschrift 4</div>
+</div>
+
 
 ## Inhalt  
 [1 Design und konzeptioneller Entwurf](#1-design-und-konzeptioneller-entwurf)  
