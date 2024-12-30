@@ -1,27 +1,13 @@
 ## Inhalt
-<ul>
-  <li><a href="#1-design-und-konzeptioneller-entwurf">1 Design und konzeptioneller Entwurf</a></li>
-  <ul>
-    <li><a href="#11-ziele">1.1 Ziele</a></li>
-    <li><a href="#12-anforderungen">1.2 Anforderungen</a></li>
-  </ul>
-  <li><a href="#2-implementierung">2 Implementierung</a></li>
-  <ul>
-    <li><a href="#21-technologische-grundlagen">2.1 Technologische Grundlagen</a></li>
-    <li><a href="#22-frameworks">2.2 Frameworks</a></li>
-  </ul>
-  <li><a href="#3-datenbanknutzung">3 Datenbanknutzung</a></li>
-  <li><a href="#4-erweiterbarkeit-und-erkenntnisse">4 Erweiterbarkeit und Erkenntnisse</a></li>
-  <li><a href="#quellen">Quellen</a></li>
-</ul>
-
-## Inhalt
 - [1 Design und konzeptioneller Entwurf](#1-design-und-konzeptioneller-entwurf)
-  - [1.1 Ziele](#11-ziele)
-  - [1.2 Anforderungen](#12-anforderungen)
+  - [1.1 Anwendungsbereich](#1.1-anwendungsbereich)
+  - [1.2 Motivation](#1.2-motivation)
+  - [1.3 Anforderungserhebung](#1.3 anforderungserhebung)
+  - [1.4 ER-Diagramm und Kurzerläuterung](#1.4 er\-diagramm-und-kurzerläuterung)
 - [2 Implementierung](#2-implementierung)
-  - [2.1 Technologische Grundlagen](#21-technologische-grundlagen)
-  - [2.2 Frameworks](#22-frameworks)
+  - [2.1 Normalisierung](#2.1-normalisierung)
+  - [2.2 Relationsschema](#2.2-relationsschema)
+  - [2.3 SQL-Dump File](#2.3-sql\-dump-file)
 - [3 Datenbanknutzung](#3-datenbanknutzung)
 - [4 Erweiterbarkeit und Erkenntnisse](#4-erweiterbarkeit-und-erkenntnisse)
 - [Quellen](#quellen)
