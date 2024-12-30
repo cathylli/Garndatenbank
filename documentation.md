@@ -126,3 +126,6 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 # 4 Erweiterbarkeit und Erkenntnisse
 
 # Quellen
+Postgresql (n.d), „25.1. SQL DUMP“, https://www.postgresql.org/docs/current/backup-dump.html (letzter Zugriff am 30.12.24).
+  
+Fachoberschule IT (n.d.), “SQL Constraints”, https://www.fosit.de/sql-constraints (letzter Zugriff am 30.12.24).
