@@ -122,10 +122,10 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 ## 3.1 Rollenkonzepte und Rechte
 
 ## 3.2 Beispielabfragen und Views
->CREATE VIEW BenutzerOhneProjekt AS 
->SELECT Benutzer_id, Benutzer.Vorname, Benutzer.Nachname, Benutzer.e_mail, Benutzer.benutzername 
->FROM Benutzer 
->LEFT JOIN Projekt ON Benutzer.Benutzer_id = Projekt.Benutzer WHERE Projekt.Projekt_id IS NULL;
+>CREATE VIEW BenutzerOhneProjekt AS  
+>SELECT Benutzer_id, Benutzer.Vorname, Benutzer.Nachname, Benutzer.e_mail, Benutzer.benutzername  
+>FROM Benutzer  
+>LEFT JOIN Projekt ON Benutzer.Benutzer_id = Projekt.Benutzer WHERE Projekt.Projekt_id IS NULL;  
 
 # 4 Erweiterbarkeit und Erkenntnisse
 
