@@ -35,8 +35,8 @@
 
 ## 2.3 SQL-Dump File
 
-Wichtig für die Migration oder Sicherung einer Datenbank ist das Erstellen eines sogenannten Dump-Files. Es enthält SQL-Statements, die die Datenbank in der Form zum Zeitpunkt der Erstellung des Dump-Files festhält. Mit Ausführen der Statements, lässt sie sich so immer wieder neu erstellen (postgresql  n.d.).
-Für die Garndatenbank wurden keine Tools, wie pg_dump oder Ähnliches zur Erstellung der Dump-File verwendet. Lediglich die Generierung der Datensätze, demzufolge der INSERT-Befehle, wurden mit Hilfe von ChatGPT erstellt.
+Wichtig für die Migration oder Sicherung einer Datenbank ist das Erstellen eines sogenannten Dump-Files. Es enthält SQL-Statements, die die Datenbank in der Form zum Zeitpunkt der Erstellung des Dump-Files festhält. Mit Ausführen der Statements, lässt sie sich so immer wieder neu erstellen (Postgresql  n.d.).
+Für die Garndatenbank wurden keine Tools, wie pg_dump oder Ähnliches zur Erstellung der Dump-File verwendet, welche auf Basis einer existierenden Datenbank alle SQL-Statements zum Rekreieren dieser generiert. Lediglich die Datensätze, demzufolge die INSERT-Befehle, wurden mit Hilfe von ChatGPT erstellt.
 Zu Beginn werden DROP-Befehle zum Löschen möglicher bereits vorhandener Tabellen ausgeführt. Diese stellen sicher, dass beim Erstellen von Tabellen keine Fehlermeldungen auftauchen, falls diese bereits existieren.
 
 ![Drop-Table-Befehle](sources/Drop-Table-Befehle.png)
@@ -52,24 +52,24 @@ Ist nun die Datenbank mit Sicherheit bereinigt, können die Tabellen erstellt we
 
 ### 2.3.1 Constraints
 
-SQL-Constraints dienen dazu, fehlerhafte Eingaben zu vermeiden, indem Regeln zur Überprüfung der Eingabe in den CREATE-Befehlen eingeführt werden (Fachoberschule IT n.d.). In der Tabelle Anleitung wird beispielsweise mit dem Check-Contraint sichergestellt, dass in der Spalte Technik keine weiteren Eingaben als ‚stricken‘ und ‚haekeln‘ erlaubt sind. Dadurch werden ebenso Rechtschreib- und Tippfehler vermieden.
+SQL-Constraints dienen dazu, fehlerhafte Eingaben zu vermeiden, indem Regeln zur Überprüfung der Eingabe in den CREATE-Befehlen eingeführt werden (Fachoberschule IT n.d.). In der Tabelle _Anleitung_ wird beispielsweise mit dem Check-Contraint sichergestellt, dass in der Spalte _Technik_ keine weiteren Eingaben als ‚stricken‘ und ‚haekeln‘ erlaubt sind. Dadurch werden ebenso Rechtschreib- und Tippfehler vermieden.
 
 ![Constraint Check Technik IN](sources/Constraint-CHECK1.png)
 
-Darüber hinaus wird in dieser Tabelle der Spalte Schwierigkeitsgrad überprüft, dass nur Integer-Werte zwischen 1 und 5 gespeichert werden können.
+Darüber hinaus wird in dieser Tabelle der Spalte _Schwierigkeitsgrad_ überprüft, dass nur Integer-Werte zwischen 1 und 5 gespeichert werden können.
 
 ![Constraint Check BETWEEN](sources/Constraint-CHECK2.png)
 
-In der Tabelle Benutzer sollen Benutzername und E-Mail einzigartig und eindeutig sein, also kein zweites Mal vorkommen dürfen. Dies wird durch den Zusatz UNIQUE sichergestellt. Ebenso dürfen die Felder nicht leer bleiben, was mit NOT NULL gekennzeichnet ist.
+In der Tabelle _Benutzer_ sollen Benutzername und E-Mail einzigartig und eindeutig sein, also kein zweites Mal vorkommen dürfen. Dies wird durch den Zusatz UNIQUE sichergestellt. Ebenso dürfen die Felder nicht leer bleiben, was mit NOT NULL gekennzeichnet ist.
 
 ![Constraint UNIQUE](sources/Constraint-UNIQUE-NOTNULL.png)
 
-Gibt es Fremdschlüssel in Tabellen, muss das Verhalten bei Löschung dessen in der Referenztabelle geregelt sein. Wird beispielsweise ein Benutzer in der Datenbank gelöscht, auf den in der Projekt-Tabelle referenziert wird, wird durch ON DELETE CASCADE sichergestellt, dass dieser Datensatz auch in der Projekt-Tabelle gelöscht wird.
+Gibt es Fremdschlüssel in Tabellen, muss das Verhalten bei Löschung dessen in der Referenztabelle geregelt sein. Wird beispielsweise ein Benutzer in der Datenbank gelöscht, auf den in der Projekt-Tabelle referenziert wird, wird durch ON DELETE CASCADE sichergestellt, dass alle Datensätze mit dem Fremdschlüssel für diesen Benutzer auch in der Projekt-Tabelle gelöscht werden.
 
 ![Constraint ON DELETE CASCADE](sources/Constraint-ON_DELETE_CASCADE.png)
 
 Weitere Constraints dieses Typs befinden sich in den Tabellen Herstellerfarbbezeichnung (Garn), Materialzusammensetzung (Garn), Garn_Nadelstärke (Garn), Anleitung_Garnempfehlung (Anleitung, Garn) und Projekt_Garn (Projekt).  
-Dies gilt nicht in der Projekt-Relation für das Löschen von Anleitungen. Existiert die Anleitung nicht mehr, wird die Spalte für Anleitung auf NULL gesetzt.
+Dies gilt nicht in der Projekt-Relation für das Löschen von Anleitungen. Existiert die Anleitung nicht mehr, wird die Spalte für Anleitung in der Projekt-Tabelle mit dem Constraint ON DELETE SET NULL auf NULL gesetzt.
 
 ![Constraint ON DELETE SET NULL](sources/Constraint-ON_DELETE_SET_NULL.png)
 
@@ -77,7 +77,7 @@ Ein weiterer Constraint dieses Typs befindet sich in der Tabelle Projekt_Garn (F
 
 ### 2.3.2 Erhebung der Datensätze
 
-Im nächsten Schritt werden die INSERT-Befehle zum Befüllen der Tabellen generiert. Die Datensätze sollten fiktiv, aber realistisch sein. Zur Erhebung dieser, wurde ChatGPT als Hilfsmittel herangezogen. Da zu diesem Zeitpunkt die Primärschlüssel noch als SERIAL, also automatisch hochzählend definiert wurden, generiert ChatGPT die Datensätze in den Beispielabbildungen, ohne diese anzugeben. Dies wurde im späteren Verlauf angepasst, da sonst eine fehlerfreie Funktionsweise der Dump-Files nicht gewährleistet ist. Die Primärschlüssel werden als SERIAL teilweise mit großen Sprüngen zwischen den Zahlen und zufällig zugewiesen, sodass beim Referenzieren in anderen Tabellen als Fremdschlüssel die Wahrscheinlichkeit groß ist, dass diese gar nicht existieren. Bei realen Datensätzen hätte dies darüber hinaus Inkonsistenzen und fehlerhafte Relationen zur Folge.
+Im nächsten Schritt werden die INSERT-Befehle zum Befüllen der Tabellen generiert. Die Datensätze sollten fiktiv, aber realistisch sein. Zur Erhebung dieser wurde ChatGPT als Hilfsmittel herangezogen. Da zu diesem Zeitpunkt die Primärschlüssel noch als SERIAL, also automatisch hochzählend definiert wurden, generiert ChatGPT die Datensätze in den Beispielabbildungen, ohne diese anzugeben. Dies wurde im späteren Verlauf angepasst, da sonst eine fehlerfreie Funktionsweise der Dump-Files nicht gewährleistet ist. Die Primärschlüssel werden als SERIAL teilweise mit großen Sprüngen zwischen den Zahlen und zufällig zugewiesen, sodass beim Referenzieren in anderen Tabellen als Fremdschlüssel die Wahrscheinlichkeit groß ist, dass diese gar nicht existieren. Bei realen Datensätzen hätte dies darüber hinaus Inkonsistenzen und fehlerhafte Relationen zur Folge.
   
 Bei der Generierung der Datensätze wurden ChatGPT die CREATE-Befehle mitgegeben, damit es die Struktur der Datenbank versteht. Ferner wurde für jede einzelne Tabelle ein Prompt formuliert, welcher Anweisungen zum Umfang und eventuellen Spezifikationen der Datensätze beinhaltete. So wurde beispielsweise angegeben, dass 100 Datensätze für die Hersteller-Tabelle generiert werden sollten.
   
@@ -126,6 +126,9 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 # 4 Erweiterbarkeit und Erkenntnisse
 
 # Quellen
+Fachoberschule IT (n.d.), “SQL Constraints”, https://www.fosit.de/sql-constraints (letzter Zugriff am 30.12.24).
+  
 Postgresql (n.d), „25.1. SQL DUMP“, https://www.postgresql.org/docs/current/backup-dump.html (letzter Zugriff am 30.12.24).
   
-Fachoberschule IT (n.d.), “SQL Constraints”, https://www.fosit.de/sql-constraints (letzter Zugriff am 30.12.24).
+
+
