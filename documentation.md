@@ -15,6 +15,22 @@
   <li><a href="#quellen">Quellen</a></li>
 </ul>
 
+## Inhalt
+<div style="margin-left: 20px;">
+  <a href="#1-design-und-konzeptioneller-entwurf">1 Design und konzeptioneller Entwurf</a>
+  <div style="margin-left: 20px;">
+    <a href="#11-ziele">1.1 Ziele</a><br>
+    <a href="#12-anforderungen">1.2 Anforderungen</a>
+  </div>
+  <a href="#2-implementierung">2 Implementierung</a>
+  <div style="margin-left: 20px;">
+    <a href="#21-technologische-grundlagen">2.1 Technologische Grundlagen</a><br>
+    <a href="#22-frameworks">2.2 Frameworks</a>
+  </div>
+  <a href="#3-datenbanknutzung">3 Datenbanknutzung</a><br>
+  <a href="#4-erweiterbarkeit-und-erkenntnisse">4 Erweiterbarkeit und Erkenntnisse</a><br>
+  <a href="#quellen">Quellen</a>
+</div>
 
 
 ## Inhalt  
