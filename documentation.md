@@ -161,12 +161,21 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 >JOIN Farbgebung f ON hfb.Farbgebung = f.Farbgebungs_id  
 >ORDER BY p.Titel, h.Name, g.Name;  
 
-# 4 Erweiterbarkeit und Erkenntnisse
+# 4 Erweiterbarkeit und Erkenntnisse &nbsp;&nbsp;&nbsp;&nbsp; <small>Catharina Hoppensack</small>
 
 Für die Möglichkeit des sicheren Logins, ist die Erweiterung eines gehashten Passwortes in der Benutzer-Tabelle erforderlich. In der Realisierung eines echten Webinterfaces für Benutzer, müsste dies ergänzt werden.  
 Um Missbrauch der Eingabefelder zu vermeiden, wäre ein Constraint, der die zulässige Zeichenanzahl für Benutzernamen usw. regelt ebenfalls sinnvoll. 
    
-Bilder von Projekten und Garnen und PDFs von Anleitungen eventuell. Möglichkeit zum Kauf von Anleitungen.
+Damit die Datenbank ihren Zweck der Inspiration und des Austausches gerecht wird, muss sie mit der Möglichkeit zur Speicherung von Bilddateien ergänzt werden. So können Benutzer beispielsweise ihre Projekte fotografisch dokumentieren. Ebenso könnte es die Möglichkeit geben, für jedes Garn und dessen spezifischer Farben Abbildungen zu speichern oder zu referenzieren.
+  
+Eine weitere sinnvolle Erweiterung wäre die Möglichkeit, Anleitungen käuflich zu erwerben und als PDF-Dokumente mit den entsprechenden Inhalten zu speichern.
+  
+Das User Interface könnt folgendermaßen aussehen.
+
+![Frontend Mockup](sources/Frontend_Mockup_Garndatenbank.png)
+  
+Der Benutzer 
+
 
 # Quellen
 Fachoberschule IT (n.d.), “SQL Constraints”, https://www.fosit.de/sql-constraints (letzter Zugriff am 30.12.24).
