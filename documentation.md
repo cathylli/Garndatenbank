@@ -1,4 +1,4 @@
-## Inhalt
+# Inhalt
 - [1 Design und konzeptioneller Entwurf](#1-design-und-konzeptioneller-entwurf)
   - [1.1 Anwendungsbereich](#11-anwendungsbereich)
   - [1.2 Motivation](#12-motivation)
