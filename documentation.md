@@ -163,6 +163,10 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 
 # 4 Erweiterbarkeit und Erkenntnisse
 
+Für die Möglichkeit des sicheren Logins, ist die Erweiterung eines gehashten Passwortes in der Benutzer-Tabelle erforderlich. In der Realisierung eines echten Webinterfaces für Benutzer, müsste dies ergänzt werden.  
+Um Missbrauch der Eingabefelder zu vermeiden, wäre ein Constraint, der die zulässige Zeichenanzahl für Benutzernamen usw. regelt ebenfalls sinnvoll.  
+Bilder von Projekten und Garnen und PDFs von Anleitungen eventuell. Möglichkeit zum Kauf von Anleitungen.
+
 # Quellen
 Fachoberschule IT (n.d.), “SQL Constraints”, https://www.fosit.de/sql-constraints (letzter Zugriff am 30.12.24).
   
