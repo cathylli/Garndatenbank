@@ -151,14 +151,15 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 >ORDER BY h.Name, g.Name;
   
 **View 4**
->CREATE VIEW ProjektMaterial AS  
->SELECT p.Projekt_id, p.Titel AS Projekt_Titel, g.Name AS Garnname, hfb.Farbbezeichnung, h.Name AS Hersteller, pg.Menge AS Verwendete_Menge  
+>CREATE VIEW Projektuebersicht AS  
+>SELECT p.Projekt_id, b.Vorname, b.Nachname, b.Benutzername, p.Titel AS Projekt_Titel, g.Name AS Garnname, hfb.Farbbezeichnung, h.Name >AS Hersteller, pg.Menge AS Verwendete_Menge  
 >FROM Projekt p  
 >JOIN Projekt_Garn pg ON p.Projekt_id = pg.Projekt  
 >JOIN Herstellerfarbbezeichnung hfb ON pg.Farbbezeichnung = hfb.Farb_id  
 >JOIN Garn g ON hfb.Garn = g.Garn_id  
 >JOIN Hersteller h ON g.Hersteller = h.Hersteller_ID  
->JOIN Farbgebung f ON hfb.Farbgebung = f.Farbgebungs_id  
+>JOIN Farbgebung f ON hfb.Farbgebung = f.Farbgebungs_id
+>JOIN Benutzer b ON b.Benutzer_id = p.Benutzer
 >ORDER BY p.Titel, h.Name, g.Name;  
 
 # 4 Erweiterbarkeit und Erkenntnisse &nbsp;&nbsp;&nbsp;&nbsp; <small>Catharina Hoppensack</small>
