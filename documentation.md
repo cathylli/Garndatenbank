@@ -176,9 +176,9 @@ Das User Interface könnte bei der Erstellung eines Projektes folgendermaßen au
   
 Der Benutzer wird aufgefordert den Titel, die verwendete Anleitung und das verwendete Garn in entsprechender Menge anzugeben. In der Datenbank wird in der Tabelle _Projekt_Garn_ nur die Herstellerfarbbezeichnung gespeichert, da diese in Abhängigkeit zur Garn-ID steht. Mit der Auswahl des Garnnamens werden somit für die Auswahl der Farbe nur die Herstellerfarbbezeichnungen angezeigt, die es für dieses Garn gibt.
   
->SELECT * FROM Garnuebersicht g 
->JOIN Herstellerfarbbezeichnung h on g.garn_id = h.garn 
->WHERE g.garnname = 'Kamelhaar Luxe';
+>SELECT * FROM Garnuebersicht g  
+>JOIN Herstellerfarbbezeichnung h on g.garn_id = h.garn  
+>WHERE g.garnname = 'Kamelhaar Luxe';  
 
 # Quellen
 Fachoberschule IT (n.d.), “SQL Constraints”, https://www.fosit.de/sql-constraints (letzter Zugriff am 30.12.24).
