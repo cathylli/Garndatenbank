@@ -19,21 +19,28 @@
 
 # 1 Design und konzeptioneller Entwurf
 
-## 1.1 Anwendungsbereich &nbsp;&nbsp;&nbsp;&nbsp; <small>Ngoc Anh Anna Tran</small>
+## 1.1 Anwendungsbereich 
+<small>Autor: Ngoc Anh Anna Tran</small>
 
-## 1.2 Motivation &nbsp;&nbsp;&nbsp;&nbsp; <small>Ngoc Anh Anna Tran</small>
+## 1.2 Motivation
+<small>Autor: Ngoc Anh Anna Tran</small>
 
-## 1.3 Anforderungserhebung &nbsp;&nbsp;&nbsp;&nbsp; <small>Mariia Lamberg</small>
+## 1.3 Anforderungserhebung
+<small>Autor: Mariia Lamberg</small>
 
-## 1.4 ER-Diagramm und Kurzerläuterung &nbsp;&nbsp;&nbsp;&nbsp; <small>Mariia Lamberg</small>
+## 1.4 ER-Diagramm und kurzerläuterung
+<small>Autor: Mariia Lamberg</small>
 
 # 2 Implementierung
 
-## 2.1 Normalisierung &nbsp;&nbsp;&nbsp;&nbsp; <small>Lisa Ayimah</small>
+## 2.1 Normalisierung
+<small>Autor: Lisa Ayimah</small>
 
-## 2.2 Relationsschema &nbsp;&nbsp;&nbsp;&nbsp; <small>Lisa Ayimah</small>
+## 2.2 Relationsschema
+<small>Autor: Lisa Ayimah</small>
 
-## 2.3 SQL-Dump File &nbsp;&nbsp;&nbsp;&nbsp; <small>Catharina Hoppensack</small>
+## 2.3 SQL-Dump File
+<small>Autor: Catharina Hoppensack</small>
 
 Wichtig für die Migration oder Sicherung einer Datenbank ist das Erstellen eines sogenannten Dump-Files. Es enthält SQL-Statements, die die Datenbank in der Form zum Zeitpunkt der Erstellung des Dump-Files festhält. Mit Ausführen der Statements, lässt sie sich so immer wieder neu erstellen (Postgresql  n.d.).
 Für die Garndatenbank wurden keine Tools, wie pg_dump oder Ähnliches zur Erstellung der Dump-File verwendet, welche auf Basis einer existierenden Datenbank alle SQL-Statements zum Rekreieren dieser generiert. Lediglich die Datensätze, demzufolge die INSERT-Befehle, wurden mit Hilfe von ChatGPT erstellt.
@@ -119,9 +126,11 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
   
 # 3 Datenbanknutzung
 
-## 3.1 Rollenkonzepte und Rechte &nbsp;&nbsp;&nbsp;&nbsp; <small>Ngoc Anh Anna Tran und Catharina Hoppensack</small>
+## 3.1 Rollenkonzepte und Rechte
+<small>Autor: Ngoc Anh Anna Tran</small>
 
-## 3.2 Beispielabfragen und Views &nbsp;&nbsp;&nbsp;&nbsp; <small>Ngoc Anh Anna Tran und Catharina Hoppensack</small>
+## 3.2 Beispielabfragen und Views
+<small>Autoren: Ngoc Anh Anna Tran und Catharina Hoppensack</small>
 **View 1**
 >CREATE VIEW BenutzerOhneProjekt AS  
 >SELECT Benutzer_id, Benutzer.Vorname, Benutzer.Nachname, Benutzer.e_mail, Benutzer.benutzername  
@@ -162,7 +171,8 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 >JOIN Benutzer b ON b.Benutzer_id = p.Benutzer  
 >ORDER BY p.Titel, h.Name, g.Name;  
 
-# 4 Erweiterbarkeit und Erkenntnisse &nbsp;&nbsp;&nbsp;&nbsp; <small>Catharina Hoppensack</small>
+# 4 Erweiterbarkeit und Erkenntnisse
+<small>Autor: Catharina Hoppensack</small>
 
 Für die Möglichkeit des sicheren Logins, ist die Erweiterung eines gehashten Passwortes in der Benutzer-Tabelle erforderlich. In der Realisierung eines echten Webinterfaces für Benutzer, müsste dies ergänzt werden.  
 Um Missbrauch der Eingabefelder zu vermeiden, wäre ein Constraint, der die zulässige Zeichenanzahl für Benutzernamen usw. regelt ebenfalls sinnvoll. 
