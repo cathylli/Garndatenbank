@@ -170,12 +170,15 @@ Damit die Datenbank ihren Zweck der Inspiration und des Austausches gerecht wird
   
 Eine weitere sinnvolle Erweiterung wäre die Möglichkeit, Anleitungen käuflich zu erwerben und als PDF-Dokumente mit den entsprechenden Inhalten zu speichern.
   
-Das User Interface könnt folgendermaßen aussehen.
+Das User Interface könnte bei der Erstellung eines Projektes folgendermaßen aussehen.
 
 ![Frontend Mockup](sources/Frontend_Mockup_Garndatenbank.png)
   
-Der Benutzer 
-
+Der Benutzer wird aufgefordert den Titel, die verwendete Anleitung und das verwendete Garn in entsprechender Menge anzugeben. In der Datenbank wird in der Tabelle _Projekt_Garn_ nur die Herstellerfarbbezeichnung gespeichert, da diese in Abhängigkeit zur Garn-ID steht. Mit der Auswahl des Garnnamens werden somit für die Auswahl der Farbe nur die Herstellerfarbbezeichnungen angezeigt, die es für dieses Garn gibt.
+  
+>SELECT * FROM Garnuebersicht g 
+>JOIN Herstellerfarbbezeichnung h on g.garn_id = h.garn 
+>WHERE g.garnname = 'Kamelhaar Luxe';
 
 # Quellen
 Fachoberschule IT (n.d.), “SQL Constraints”, https://www.fosit.de/sql-constraints (letzter Zugriff am 30.12.24).
