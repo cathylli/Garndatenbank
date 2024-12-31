@@ -159,7 +159,7 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 >JOIN Garn g ON hfb.Garn = g.Garn_id  
 >JOIN Hersteller h ON g.Hersteller = h.Hersteller_ID  
 >JOIN Farbgebung f ON hfb.Farbgebung = f.Farbgebungs_id
->JOIN Benutzer b ON b.Benutzer_id = p.Benutzer
+>JOIN Benutzer b ON b.Benutzer_id = p.Benutzer  
 >ORDER BY p.Titel, h.Name, g.Name;  
 
 # 4 Erweiterbarkeit und Erkenntnisse &nbsp;&nbsp;&nbsp;&nbsp; <small>Catharina Hoppensack</small>
