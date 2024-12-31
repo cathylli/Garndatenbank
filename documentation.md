@@ -131,6 +131,7 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 
 ## 3.2 Beispielabfragen und Views
 <small>Autoren: Ngoc Anh Anna Tran und Catharina Hoppensack</small>
+  
 **View 1**
 >CREATE VIEW BenutzerOhneProjekt AS  
 >SELECT Benutzer_id, Benutzer.Vorname, Benutzer.Nachname, Benutzer.e_mail, Benutzer.benutzername  
