@@ -9,7 +9,7 @@
   - [2.2 Relationsschema](#22-relationsschema)
   - [2.3 SQL-Dump File](#23-sql-dump-file)
     - [2.3.1 Constraints](#231-constraints)
-    - [2.3.2 Erhebung der Datensätze](#232-erhebung-der-datensaetze)
+    - [2.3.2 Erhebung der Datensätze](#232-erhebung-der-datensätze)
 - [3 Datenbanknutzung](#3-datenbanknutzung)
   - [3.1 Rollenkonzepte und Rechte](#31-rollenkonzepte-und-rechte)
   - [3.2 Beispielabfragen und Views](#32-beispielabfragen-und-views)
