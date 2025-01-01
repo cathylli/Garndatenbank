@@ -130,7 +130,7 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 <small>Autor: Ngoc Anh Anna Tran</small>
 
 ## 3.2 Beispielabfragen und Views
-<small>Autoren: Ngoc Anh Anna Tran und Catharina Hoppensack</small>
+<small>Autoren: Ngoc Anh Anna Tran, Lisa Ayimah, Catharina Hoppensack</small>
   
 **View 1**
 >CREATE VIEW BenutzerOhneProjekt AS  
