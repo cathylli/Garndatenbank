@@ -165,7 +165,7 @@ Berechtigung, sich mit der Datenbank zu verbinden,
 Berechtigung, Tabellenstrukturen zu ändern,
 Berechtigung zum Abrufen, Einfügen, Ändern und Löschen von Daten in allen Tabellen.
 
-enduser1 hat folgende Rechte:
+Enduser1 hat folgende Rechte:
 
 Berechtigung zum Abrufen, Einfügen, Ändern und Löschen von Daten in allen Tabellen,
 Berechtigung, alle Rechte weiterzugeben.
