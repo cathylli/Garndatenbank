@@ -160,15 +160,15 @@ Für unsere Datenbank haben wir zusätzlich drei verschiedene „User“ hinzuge
 
 Der Projektadmin hat folgende Rechte:
 
-Berechtigung zum Erstellen von relationalen Tabellen und Views,
-Berechtigung, sich mit der Datenbank zu verbinden,
-Berechtigung, Tabellenstrukturen zu ändern,
-Berechtigung zum Abrufen, Einfügen, Ändern und Löschen von Daten in allen Tabellen.
+- Berechtigung zum Erstellen von relationalen Tabellen und Views,
+- Berechtigung, sich mit der Datenbank zu verbinden,
+- Berechtigung, Tabellenstrukturen zu ändern,
+- Berechtigung zum Abrufen, Einfügen, Ändern und Löschen von Daten in allen Tabellen.
 
 Enduser1 hat folgende Rechte:
 
-Berechtigung zum Abrufen, Einfügen, Ändern und Löschen von Daten in allen Tabellen,
-Berechtigung, alle Rechte weiterzugeben.
+- Berechtigung zum Abrufen, Einfügen, Ändern und Löschen von Daten in allen Tabellen,
+- Berechtigung, alle Rechte weiterzugeben.
 
 Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte sind unter Rollenkonzepte und Rechteverwaltung zu finden.
 
