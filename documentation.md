@@ -56,7 +56,7 @@ Als Gruppe haben wir uns darauf geeinigt, für dieses Projekt etwas Kreatives zu
 ## 1.3 Anforderungserhebung
 <small>Autor: Mariia Lamberg</small>
 
-## 1.4 ER-Diagramm und kurzerläuterung
+## 1.4 ER-Diagramm und Kurzerläuterung
 <small>Autor: Mariia Lamberg</small>
 
 # 2 Implementierung
