@@ -32,7 +32,7 @@ Implementierung:
 Hier geht es um die Daten-Normalisierung (2.1), das Relationsschema (2.2) und das SQL-Dump-File (2.3). Unterpunkt 2.3.1 behandelt Constraints, während 2.3.2 die Erhebung der Datensätze thematisiert.
 
 Datenbanknutzung:
-In diesem Kapitel werden die Rollenkonzepte und die Rechteverwaltung (3.1) sowie Beispielabfragen und Views (3.2) vorgestellt.
+In diesem Teil werden die Rollenkonzepte und die Rechteverwaltung (3.1) sowie Beispielabfragen und Views (3.2) vorgestellt.
 
 Erweiterbarkeit und Erkenntnisse:
 Abschließend werden die Erweiterbarkeit der Datenbank und die gewonnenen Erkenntnisse beleuchtet. Die Dokumentation schließt mit einem Quellenverzeichnis.
@@ -163,14 +163,14 @@ Der Projektadmin hat folgende Rechte:
 - Berechtigung zum Erstellen von relationalen Tabellen und Views,
 - Berechtigung, sich mit der Datenbank zu verbinden,
 - Berechtigung, Tabellenstrukturen zu ändern,
-- Berechtigung zum Abrufen, Einfügen, Ändern und Löschen von Daten in allen Tabellen.
+- Berechtigung zum Abrufen, Einfügen, Ändern und Löschen von Daten in allen Tabellen
 
 Enduser1 hat folgende Rechte:
 
 - Berechtigung zum Abrufen, Einfügen, Ändern und Löschen von Daten in allen Tabellen,
 - Berechtigung, alle Rechte weiterzugeben.
 
-Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte sind unter Rollenkonzepte und Rechteverwaltung zu finden.
+Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte sind unter Rollenkonzepte und Rechteverwaltung zu finden
 
 
 ## 3.2 Beispielabfragen und Views
