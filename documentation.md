@@ -156,6 +156,7 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 
 ## 3.1 Rollenkonzepte und Rechte
 <small>Autor: Ngoc Anh Anna Tran</small>
+  
 Für unsere Datenbank haben wir zusätzlich drei verschiedene „User“ hinzugefügt. Diese haben wir über die HTW-Datenbank OCEAN erstellt.
 
 Der Projektadmin hat folgende Rechte:
