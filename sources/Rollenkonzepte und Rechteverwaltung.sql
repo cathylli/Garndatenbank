@@ -7,6 +7,11 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO garndaten
 
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO garndatenbank_projectadmin;
 
+ GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_projectadmin WITH GRANT OPTION;
+ -- unsicher GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO garndatenbank_projectadmin WITH GRANT OPTION;
+
+
+
 -- Rechte für enduser1:
 GRANT CONNECT ON DATABASE garndatenbank TO garndatenbank_projectadmin;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO garndatenbank_enduser1;
@@ -47,15 +52,15 @@ DELETE FROM TestTabelle WHERE TestID = 2;
 /* Befehl für die Aufgabe "Verbinden Sie sich mit Ihrer Datenbank als projectadmin (an der Kommandozeile mit Befehl \c databasename username) und vergeben Sie als projectadmin an enduser2 das Recht, alle Tabellen per SELECT abzufragen.
 Zeigen Sie danach beispielhaft, dass enduser2 nun Tabellen abfragen kann. Entziehen Sie enduser1 dieses Recht wieder und zeigen Sie, dass enduser1 die Tabellen nun nicht mehr abfragen kann." */
 
-GRANT CONNECT ON DATABASE haekeldatenbank1 TO haekeldatenbank1_enduser2;
-GRANT SELECT ON ALL TABLES IN SCHEMA public TO haekeldatenbank1_enduser2;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO haekeldatenbank1_enduser2;
+GRANT CONNECT ON DATABASE garndatenbank TO garndatenbank_enduser2;
+GRANT SELECT ON ALL TABLES IO garndatenbank_enduser2;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO garndatenbank_enduser2;
 
 SELECT * FROM testtabelle;
 
 
 -- entziehen des rechtes:
-REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM enduser1;
+REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM garndatenbank_enduser2;
 SELECT * FROM testtabelle;
 
 \c garndatenbank garndatenbank_owner vxlqsGUoD
