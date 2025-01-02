@@ -18,9 +18,35 @@
 
 
 # 1 Design und konzeptioneller Entwurf
+<small>Autor: Ngoc Anh Anna Tran</small>
+Einleitung: 
+
+Unsere Garnhäkelbank ist im Rahmen des Moduls Datenbanken im Wintersemester 2024/25 entstanden. Sie dient dazu, eine Plattform oder ein System zu unterstützen, das Benutzern ermöglicht, Garne zu katalogisieren, beispielsweise nach Herstellern, Materialzusammensetzung und empfohlenen Nadelstärken.Außerdem können Anleitungen organisiert, Benutzer verwaltet und Projekte verfolgt werden.
+
+Die Dokumentation ist in vier Punkte unterteilt:
+
+Design und konzeptioneller Entwurf:
+Dieser Abschnitt umfasst den Anwendungsbereich (1.1), die Motivation hinter dem Projekt (1.2), die Anforderungserhebung (1.3) sowie die Entwicklung unseres ER-Diagramms mit einer kurzen Erläuterung (1.4).
+
+Implementierung:
+Hier geht es um die Daten-Normalisierung (2.1), das Relationsschema (2.2) und das SQL-Dump-File (2.3). Unterpunkt 2.3.1 behandelt Constraints, während 2.3.2 die Erhebung der Datensätze thematisiert.
+
+Datenbanknutzung:
+In diesem Kapitel werden die Rollenkonzepte und die Rechteverwaltung (3.1) sowie Beispielabfragen und Views (3.2) vorgestellt.
+
+Erweiterbarkeit und Erkenntnisse:
+Abschließend werden die Erweiterbarkeit der Datenbank und die gewonnenen Erkenntnisse beleuchtet. Die Dokumentation schließt mit einem Quellenverzeichnis.
 
 ## 1.1 Anwendungsbereich 
 <small>Autor: Ngoc Anh Anna Tran</small>
+
+Einsatzgebiet der Garndatenbank
+
+Die Datenbank kann verschiedenen Einsatzmöglichkeiten haben. Sie könnte als Online-Datenbank für Hobbynutzer dienen, die ihre Projekte und Materialien digital organisieren möchten.
+
+Gleichzeitig könnte sie auch als ein Backend für eine App, die Garnempfehlungen und Anleitungen basierend auf Benutzerpräferenzen anbietet funktionieren. 
+
+Sie eignet sich zudem als Plattform, die Garnliebhabern ermöglicht, ihre Herzensprojekte zu teilen, oder für Benutzer, die nach Inspiration suchen.
 
 ## 1.2 Motivation
 <small>Autor: Ngoc Anh Anna Tran</small>
