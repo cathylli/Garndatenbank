@@ -21,7 +21,7 @@
 <small>Autor: Ngoc Anh Anna Tran</small>
 Einleitung: 
 
-Unsere Garnhäkelbank ist im Rahmen des Moduls Datenbanken im Wintersemester 2024/25 entstanden. Sie dient dazu, eine Plattform oder ein System zu unterstützen, das Benutzern ermöglicht, Garne zu katalogisieren, beispielsweise nach Herstellern, Materialzusammensetzung und empfohlenen Nadelstärken.Außerdem können Anleitungen organisiert, Benutzer verwaltet und Projekte verfolgt werden.
+Unsere Garndatenbank ist im Rahmen des Moduls Datenbanken im Wintersemester 2024/25 entstanden. Sie dient dazu, eine Plattform oder ein System zu unterstützen, das Benutzern ermöglicht, Garne zu katalogisieren, beispielsweise nach Herstellern, Materialzusammensetzung und empfohlenen Nadelstärken. Außerdem können Anleitungen organisiert, Benutzer verwaltet und Projekte verfolgt werden.
 
 Die Dokumentation ist in vier Punkte unterteilt:
 
