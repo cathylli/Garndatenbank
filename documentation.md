@@ -44,12 +44,15 @@ Einsatzgebiet der Garndatenbank
 
 Die Datenbank kann verschiedenen Einsatzmöglichkeiten haben. Sie könnte als Online-Datenbank für Hobbynutzer dienen, die ihre Projekte und Materialien digital organisieren möchten.
 
-Gleichzeitig könnte sie auch als ein Backend für eine App, die Garnempfehlungen und Anleitungen basierend auf Benutzerpräferenzen anbietet funktionieren. 
+Gleichzeitig könnte sie auch als ein Backend für eine App, die Garnempfehlungen und Anleitungen basierend auf Benutzerpräferenzen anbietet, funktionieren. 
 
-Sie eignet sich zudem als Plattform, die Garnliebhabern ermöglicht, ihre Herzensprojekte zu teilen, oder für Benutzer, die nach Inspiration suchen.
+Sie eignet sich zudem als Plattform, die Garnliebhabern ermöglicht, ihre Herzensprojekte zu teilen oder für Benutzer, die nach Inspiration suchen.
 
 ## 1.2 Motivation
 <small>Autor: Ngoc Anh Anna Tran</small>
+
+Das Ziel unserer Datenbank ist der Fokus auf eine detaillierte und strukturierte Verwaltung von Daten rund um Handarbeitsprojekte.
+Als Gruppe haben wir uns darauf geeinigt, für dieses Projekt etwas Kreatives zu erschaffen. Um die Datenbank so realistisch wie möglich zu gestalten, haben wir darauf geachtet, reale Bezeichnungen zu verwenden, wie beispielsweise die außergewöhnlichen Herstellerfarbbezeichnungen. Uns war es wichtig, die Datenbank umfassend zu gestalten, sodass alle relevanten Funktionen für den Benutzer enthalten sind.
 
 ## 1.3 Anforderungserhebung
 <small>Autor: Mariia Lamberg</small>
