@@ -191,7 +191,7 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >JOIN Anleitung ON Anleitung_Garnempfehlung.Anleitung = Anleitung.Anleitung_id 
 >JOIN Hersteller ON Hersteller.Hersteller_id = Garn.Hersteller;
   
-**Beispielabfragen**  
+>>**Beispielabfragen**  
 >>SELECT Garnname, Garnhersteller  
 >>FROM GarneFürAnleitung  
 >>WHERE Anleitung = 'Häkel-Socken für Kinder';
