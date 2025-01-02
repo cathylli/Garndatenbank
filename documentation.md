@@ -40,13 +40,12 @@ Abschließend werden die Erweiterbarkeit der Datenbank und die gewonnenen Erkenn
 ## 1.1 Anwendungsbereich 
 <small>Autor: Ngoc Anh Anna Tran</small>
 
-Einsatzgebiet der Garndatenbank
+Einsatzgebiet der Garndatenbank:
 
-Die Datenbank kann verschiedenen Einsatzmöglichkeiten haben. Sie könnte als Online-Datenbank für Hobbynutzer dienen, die ihre Projekte und Materialien digital organisieren möchten.
+Die Datenbank kann verschiedene Einsatzmöglichkeiten bieten. Sie könnte als Online-Datenbank für Hobbynutzer dienen, die ihre Projekte und Materialien digital organisieren möchten.
+Gleichzeitig könnte sie auch als ein Backend für eine App, die Garnempfehlungen und Anleitungen basierend auf Benutzerpräferenzen anbietet, funktionieren. Sie eignet sich zudem als Plattform, die Garnliebhabern ermöglicht, ihre Herzensprojekte zu teilen oder für Benutzer, die nach Inspiration suchen.
 
-Gleichzeitig könnte sie auch als ein Backend für eine App, die Garnempfehlungen und Anleitungen basierend auf Benutzerpräferenzen anbietet, funktionieren. 
-
-Sie eignet sich zudem als Plattform, die Garnliebhabern ermöglicht, ihre Herzensprojekte zu teilen oder für Benutzer, die nach Inspiration suchen.
+Mithilfe der Garndatenbank findet man passende Anleitungen in Abhängigkeit gewünschter Filterkriterien. Darüber hinaus können Garne und Anleitungen mit hochgeladenen Projekten anderer Benutzer in Verbindung gebracht werden. So können Strick- und Häkelbegeisterte sich Inspiration und Referenzen einholen. Sie speichert also Garne, Anleitungen und Projekte von Benutzern.
 
 ## 1.2 Motivation
 <small>Autor: Ngoc Anh Anna Tran</small>
