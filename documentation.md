@@ -72,7 +72,7 @@ In unserer Datenbank wurde die Normalisierung durchgeführt, um die dritte Norma
 -	Alle Attribute müssen atomar (keine Mehrfachwerte) und eine nicht weiter zerlegbare Dateneinheit sein
 
 Tabelle Projekt:
-![1. Normalform: Projekt_Tabelle](sources/1. NF Projekt.png)
+![1. NF Projekt](sources/1. NF Projekt.png)
 --> Jedes Attribut ist atomar, jedoch sind unzählige Redundanzen vorhanden.
 
 
@@ -81,13 +81,13 @@ Tabelle Projekt:
 -	Jedes Nicht-Schlüsselattribut ist von jedem Schlüsselkandidaten vollständig funktional abhängig
 
 Tabelle Projekt:
-![2. Normalform: Projekt_Tabelle](sources/2. NF Projekt.png)
+![2. NF Projekt](sources/2. NF Projekt.png)
 
 Tabelle Farbbezeichnung:
-![2. Normalform: Farbbezeichnung_Tabelle](sources/2. NF Farbbezeichnung.png)
+![2. NF Farbbezeichnung](sources/2. NF Farbbezeichnung.png)
 
 Tabelle Projekt_Garnmenge:
-![2. Normalform: Garnmenge_Tabelle](sources/2. NF Projekt_Garnmenge.png)
+![2. NF Projekt_Garnmenge](sources/2. NF Projekt_Garnmenge.png)
 --> Jetzt wird auch die 2. Normalform erfüllt, jedoch ist der Benutzername transitiv abhängig von der Projekt_Nr.. Somit muss Benutzer in einer zusätzlichen Tabelle ausgelagert werden.
 
 
@@ -96,16 +96,16 @@ Tabelle Projekt_Garnmenge:
 -	Jedes Nicht-Schlüssel-Attribut ist von keinem Primärschlüssel transitiv abhängig ist. 
 
 Tabelle Projekt:
-![3. Normalform: Projekt_Tabelle](sources/3. NF Projekt.png)
+![3. NF Projekt](sources/3. NF Projekt.png)
 
 Tabelle Farbbezeichnung:
-![3. Normalform: Farbbezeichnung_Tabelle](sources/3. NF Farbbezeichnung.png)
+![3. NF Farbbezeichnung](sources/3. NF Farbbezeichnung.png)
 
 Tabelle Benutzer:
-![3. Normalform: Benutzer_Tabelle](sources/3. NF Benutzer.png)
+![3. NF Benutzer](sources/3. NF Benutzer.png)
 
 Tabelle Projekt_Garnmenge:
-![3. Normalform: Garnmenge_Tabelle](sources/3. NF Projekt_Garnmenge.png)
+![3. NF Projekt_Garnmenge](sources/3. NF Projekt_Garnmenge.png)
 
 
 ## 2.2 Relationsschema & Datenbankschema
@@ -116,7 +116,7 @@ Nach dem Abschluss der Normalisierung, haben wir uns dem Relationsschema und ans
 Das Relationsschema zeigt die Struktur der Tabellen und ihre Beziehungen zueinander. Es bildet die Grundlage für die physische Datenbankstruktur und beschreibt, wie Entitäten, Attribute und Beziehungen aus dem ER-Modell in Tabellen umgesetzt werden. Ziel dabei ist es, die logische Struktur der Daten effizient und konsistent zu gestalten und auf die spätere Implementierung vorzubereiten.
 
 Garn-Datenbank Relationsschema:
-![Relationsschema](sources/Create-Table-3.png)
+![Relationsschema](sources/Relationsschema.png)
 
 Das ursprüngliche Relationsschema bildet die Entitäten, Attribute und Beziehungen der Garn-Datenbank in logischer Form ab. Mit dem Datenbankschema wurde dieses Relationsschema in konkrete Tabellen umgesetzt, wobei auch technische Details wie Datentypen, Primärschlüssel, Fremdschlüssel und Constraints definiert wurden. Dies sorgt für die Implementierbarkeit und die Einhaltung der Datenbankanfor-derungen. 
 Zusätzlich wurden Tabellen neu hinzugefügt und einige angepasst, um die Datenstruktur zu optimieren.
@@ -131,18 +131,18 @@ Veränderte Tabellen
 - Hersteller wird Garn hinzugefügt, welches als Fremdschlüssel auf die Tabelle Hersteller verweist 
 - direkte Verknüpfung jedes Garns mit einem spezifischen Hersteller
 
-![Garn & Hersteller](Garn + Hersteller.png)
+![Garn & Hersteller](sources/Garn + Hersteller.png)
 
 ![Farbgebung](sources/Farbgebung.png)
 
 - Farbgebung bleibt erhalten, Farbe wurde zu Farbnamen umbenannt
 - Nun in verbindung mit Herstellerfarbbezeichung, um allgemeine Farbnamen aus mit herstellerspezifischen Farbbezeichnungen zu kombinieren 
 
-![Farbgebung & HFB](Farbgebung + HFB.png)
+![Farbgebung & HFB](sources/Farbgebung + HFB.png)
 
 ![Nadelstärken](sources/Nadelstärken.png)
 - Wird jetzt sowohl für Garne (Garn_Nadelstärken) als auch für Anleitungen (Anleitung_Nadelstärken) verwendet
-![Nadelstärken & Anleitung](Nadelstärken + Anleitung.png)
+![Nadelstärken & Anleitung](sources/Nadelstärken + Anleitung.png)
 
 ![Projekt_Garn](sources/Projekt_Garn.png)
 
