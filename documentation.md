@@ -84,7 +84,7 @@ Tabelle Projekt:
 ![2. NF Projekt](sources/2._NF_Projekt.png)
 
 Tabelle Farbbezeichnung:
-![2. NF Farbbezeichnung](sources/2._NF_Farbbezeichnung.png)
+![2. NF Farbbezeichnung](sources/2.NF_Farbbezeichnung.png)
 
 Tabelle Projekt_Garnmenge:
 ![2. NF Projekt_Garnmenge](sources/2._NF_Projekt_Garnmenge.png)
