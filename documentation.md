@@ -122,60 +122,66 @@ Garn-Datenbank Relationsschema:
 Das ursprüngliche Relationsschema bildet die Entitäten, Attribute und Beziehungen der Garn-Datenbank in logischer Form ab. Mit dem Datenbankschema wurde dieses Relationsschema in konkrete Tabellen umgesetzt, wobei auch technische Details wie Datentypen, Primärschlüssel, Fremdschlüssel und Constraints definiert wurden. Dies sorgt für die Implementierbarkeit und die Einhaltung der Datenbankanfor-derungen. 
 Zusätzlich wurden Tabellen neu hinzugefügt und einige angepasst, um die Datenstruktur zu optimieren.
 
-<underline>Neu hinzugefügte Tabellen</underline>
+<u>Neu hinzugefügte Tabellen</u>
 #
 
 
-<underline>Veränderte Tabellen</underline>
+Veränderte Tabellen
 #
 
-•	Hersteller wird Garn hinzugefügt, welches als Fremdschlüssel auf die Tabelle Hersteller verweist 
-•	direkte Verknüpfung jedes Garns mit einem spezifischen Hersteller
-#
+- Hersteller wird Garn hinzugefügt, welches als Fremdschlüssel auf die Tabelle Hersteller verweist 
+- direkte Verknüpfung jedes Garns mit einem spezifischen Hersteller
 
-#
-
-•	Farbgebung bleibt erhalten, Farbe wurde zu Farbnamen umbenannt
-•	Nun in verbindung mit Herstellerfarbbezeichung, um allgemeine Farbnamen aus mit herstellerspezifischen Farbbezeichnungen zu kombinieren 
-#
-
-#
-•	Wird jetzt sowohl für Garne (Garn_Nadelstärken) als auch für Anleitungen (Anleitung_Nadelstärken) verwendet.
 #
 
 #
 
-•	Garn_id wurde entfernt
-•	Optimiert durch die Verknüpfung mit Herstellerfarbbezeichnung, um Farbinformationen auf Projektebene einzubeziehen.
+- Farbgebung bleibt erhalten, Farbe wurde zu Farbnamen umbenannt
+- Nun in verbindung mit Herstellerfarbbezeichung, um allgemeine Farbnamen aus mit herstellerspezifischen Farbbezeichnungen zu kombinieren 
+
+#
+
+#
+- Wird jetzt sowohl für Garne (Garn_Nadelstärken) als auch für Anleitungen (Anleitung_Nadelstärken) verwendet
+#
+
+#
+
+- Garn_id wurde entfernt
+- Optimiert durch die Verknüpfung mit Herstellerfarbbezeichnung, um Farbinformationen auf Projektebene einzubeziehen
 #
 
 
-<underline>Contraints und Beziehungen</underline>
+<u>Contraints und Beziehungen</u>
 
-<bold>Fremdschlüssel:</bold>
+<b>Fremdschlüssel:</b>
 Definiert für fast alle Tabellen, um die Datenintegrität sicherzustellen.
-•	Bsp.: Hersteller und Material sind durch Fremdschlüssel in den Tabellen Garn und Materialzusammensetzung eingebunden.
+- Bsp.: Hersteller und Material sind durch Fremdschlüssel in den Tabellen Garn und Materialzusammensetzung eingebunden
 
-<bold>Contraints</bold>
-<bold>•	CHECK-Constraints sorgen für valide Wertebereiche</bold>
-•	Bsp.:
-  o	Technik (Anleitung): Nur die Werte stricken oder häkeln sind erlaubt.
-  o	Schwierigkeitsgrad (Anleitung): Nur Werte von 1 bis 5 sind zulässig.
-  o	Vollendet (Projekt): Nur True oder FALSE zulässig
-  o	Nadelstärke (Garn_Nadelstärken): Darf nur einen positiven Wert haben
+<b>Contraints</b>
+- CHECK-Constraints sorgen für valide Wertebereiche</bold>
+  - Bsp.:
+    - Technik (Anleitung): Nur die Werte stricken oder häkeln sind erlaubt.
+    - Schwierigkeitsgrad (Anleitung): Nur Werte von 1 bis 5 sind zulässig.
+    - Vollendet (Projekt): Nur True oder FALSE zulässig
+    - Nadelstärke (Garn_Nadelstärken): Darf nur einen positiven Wert haben
 
 
-<bold>ON DELETE / ON UPDATE:</bold>
+<b>ON DELETE / ON UPDATE:</b>
 Für die Konsistenz der Datenbank wurden spezifische Aktionen definiert:
-<bold>•	ON DELETE CASCADE:</bold>
-  o	Beim Löschen eines Eintrags in Garn werden alle zugehörigen Einträge in der Tabelle Materialzusammensetzung ebenfalls gelöscht.
-  o	Beim Löschen eines Eintrags in Projekt, werden alle zugehörigen Einträge in Projekt:_Garn und Projekt_Anleitung gelöscht.
-<bold>•	ON DELETE SET NULL:</bold>
-  o	Bei der Löschung eines  Eintrags in Anleitung wird der zugehörige Eintrag in der Tabelle Projekt auf NULL gesetzt.
-  o	Bei der Löschung eines Eintrags in Kategorie wird der zugehörige Eintrag in der Tabelle Anleitung auf NULL gesetzt.
-<bold>•	ON UPDATE CASCADE:</bold>
-  o	Wenn der Primärschlüssel (Hersteller_ID) in der Tabelle Hersteller geändert wird, passen sich die entsprechenden Fremdschlüssel in der Tabelle Garn automatisch an.
-  o	Wenn ein Primärschlüssel (Farbgebungs_ID) in der Tabelle Farbgebung geändert wird, passen sich die entsprechenden Fremdschlüssel in der Tabelle Herstellerfarbbezeichnung automatisch an.
+
+  - ON DELETE CASCADE:
+    - Beim Löschen eines Eintrags in Garn werden alle zugehörigen Einträge in der Tabelle Materialzusammensetzung ebenfalls gelöscht.
+    - Beim Löschen eines Eintrags in Projekt, werden alle zugehörigen Einträge in Projekt:_Garn und Projekt_Anleitung gelöscht.
+
+  - ON DELETE SET NULL:
+    - Bei der Löschung eines  Eintrags in Anleitung wird der zugehörige Eintrag in der Tabelle Projekt auf NULL gesetzt.
+    - Bei der Löschung eines Eintrags in Kategorie wird der zugehörige Eintrag in der Tabelle Anleitung auf NULL gesetzt.
+
+  - ON UPDATE CASCADE:
+    - Wenn der Primärschlüssel (Hersteller_ID) in der Tabelle Hersteller geändert wird, passen sich die entsprechenden Fremdschlüssel in der Tabelle Garn automatisch an.
+    - Wenn ein Primärschlüssel (Farbgebungs_ID) in der Tabelle Farbgebung geändert wird, passen sich die entsprechenden Fremdschlüssel in der Tabelle Herstellerfarbbezeichnung automatisch an.
+
 
 
 ## 2.3 SQL-Dump File
