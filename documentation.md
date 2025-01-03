@@ -224,7 +224,7 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 Für die Möglichkeit des sicheren Logins, ist die Erweiterung eines gehashten Passwortes in der Benutzer-Tabelle erforderlich. In der Realisierung eines echten Webinterfaces für Benutzer, müsste dies ergänzt werden.  
 Um Missbrauch der Eingabefelder zu vermeiden, wäre ein Constraint, der die zulässige Zeichenanzahl für Benutzernamen usw. regelt ebenfalls sinnvoll. 
    
-Damit die Datenbank ihren Zweck der Inspiration und des Austausches gerecht wird, muss sie mit der Möglichkeit zur Speicherung von Bilddateien ergänzt werden. So können Benutzer beispielsweise ihre Projekte fotografisch dokumentieren. Ebenso könnte es die Möglichkeit geben, für jedes Garn und dessen spezifischer Farben Abbildungen zu speichern oder zu referenzieren.
+Damit die Datenbank ihrem Zweck der Inspiration und des Austausches gerecht wird, muss sie mit der Möglichkeit zur Speicherung von Bilddateien ergänzt werden. So können Benutzer beispielsweise ihre Projekte fotografisch dokumentieren. Ebenso könnte es die Möglichkeit geben, für jedes Garn und dessen spezifischer Farben Abbildungen zu speichern oder zu referenzieren.
   
 Eine weitere sinnvolle Erweiterung wäre die Möglichkeit, Anleitungen käuflich zu erwerben und als PDF-Dokumente mit den entsprechenden Inhalten zu speichern.
   
@@ -232,7 +232,7 @@ Das User Interface könnte bei der Erstellung eines Projektes folgendermaßen au
 
 ![Frontend Mockup](sources/Frontend_Mockup_Garndatenbank.png)
   
-Der Benutzer wird aufgefordert den Titel, die verwendete Anleitung und das verwendete Garn in entsprechender Menge anzugeben. In der Datenbank wird in der Tabelle _Projekt_Garn_ nur die Herstellerfarbbezeichnung gespeichert, da diese in Abhängigkeit zur Garn-ID steht. Mit der Auswahl des Garnnamens werden somit für die Auswahl der Farbe nur die Herstellerfarbbezeichnungen angezeigt, die es für dieses Garn gibt.
+Der Benutzer wird aufgefordert den Titel, die verwendete Anleitung und das verwendete Garn in entsprechender Menge anzugeben. In der Datenbank wird in der Tabelle _Projekt_Garn_ nur die Herstellerfarbbezeichnung gespeichert, um Redundanzen zu vermeiden und da diese in Abhängigkeit zur Garn-ID steht. Nach Auswahl des Garnnamens werden somit für die Auswahl der Farbe nur die Herstellerfarbbezeichnungen angezeigt, die es für dieses Garn gibt.
   
 >SELECT h.Farbbezeichnung FROM Garnuebersicht g  
 >JOIN Herstellerfarbbezeichnung h on g.garn_id = h.garn  
