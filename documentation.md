@@ -72,40 +72,40 @@ In unserer Datenbank wurde die Normalisierung durchgeführt, um die dritte Norma
 -	Alle Attribute müssen atomar (keine Mehrfachwerte) und eine nicht weiter zerlegbare Dateneinheit sein
 
 Tabelle Projekt:
-![1. NF Projekt](sources/1. NF Projekt.png)
+![1. NF Projekt](sources/1._NF_Projekt.png)
 --> Jedes Attribut ist atomar, jedoch sind unzählige Redundanzen vorhanden.
 
 
 2.	Normalform 
--	1. Normalform ist erfüllt
+-	Die erste Normalform ist erfüllt
 -	Jedes Nicht-Schlüsselattribut ist von jedem Schlüsselkandidaten vollständig funktional abhängig
 
 Tabelle Projekt:
-![2. NF Projekt](sources/2. NF Projekt.png)
+![2. NF Projekt](sources/2._NF_Projekt.png)
 
 Tabelle Farbbezeichnung:
-![2. NF Farbbezeichnung](sources/2. NF Farbbezeichnung.png)
+![2. NF Farbbezeichnung](sources/2._NF_Farbbezeichnung.png)
 
 Tabelle Projekt_Garnmenge:
-![2. NF Projekt_Garnmenge](sources/2. NF Projekt_Garnmenge.png)
+![2. NF Projekt_Garnmenge](sources/2._NF_Projekt_Garnmenge.png)
 --> Jetzt wird auch die 2. Normalform erfüllt, jedoch ist der Benutzername transitiv abhängig von der Projekt_Nr.. Somit muss Benutzer in einer zusätzlichen Tabelle ausgelagert werden.
 
 
 3.	Normalform
--	2. Normalform ist erfüllt
+-	Die zweite Normalform ist erfüllt
 -	Jedes Nicht-Schlüssel-Attribut ist von keinem Primärschlüssel transitiv abhängig ist. 
 
 Tabelle Projekt:
-![3. NF Projekt](sources/3. NF Projekt.png)
+![3. NF Projekt](sources/3._NF_Projekt.png)
 
 Tabelle Farbbezeichnung:
-![3. NF Farbbezeichnung](sources/3. NF Farbbezeichnung.png)
+![3. NF Farbbezeichnung](sources/3._NF_Farbbezeichnung.png)
 
 Tabelle Benutzer:
-![3. NF Benutzer](sources/3. NF Benutzer.png)
+![3. NF Benutzer](sources/3._NF_Benutzer.png)
 
 Tabelle Projekt_Garnmenge:
-![3. NF Projekt_Garnmenge](sources/3. NF Projekt_Garnmenge.png)
+![3. NF Projekt_Garnmenge](sources/3._NF_Projekt_Garnmenge.png)
 
 
 ## 2.2 Relationsschema & Datenbankschema
@@ -118,11 +118,13 @@ Das Relationsschema zeigt die Struktur der Tabellen und ihre Beziehungen zueinan
 Garn-Datenbank Relationsschema:
 ![Relationsschema](sources/Relationsschema.png)
 
+
+
 Das ursprüngliche Relationsschema bildet die Entitäten, Attribute und Beziehungen der Garn-Datenbank in logischer Form ab. Mit dem Datenbankschema wurde dieses Relationsschema in konkrete Tabellen umgesetzt, wobei auch technische Details wie Datentypen, Primärschlüssel, Fremdschlüssel und Constraints definiert wurden. Dies sorgt für die Implementierbarkeit und die Einhaltung der Datenbankanfor-derungen. 
 Zusätzlich wurden Tabellen neu hinzugefügt und einige angepasst, um die Datenstruktur zu optimieren.
 
 <u>Neu hinzugefügte Tabellen</u>
-![Neue Tabellen](sources/Neue Tabellen.png)
+![Neue Tabellen](sources/Neue_Tabellen.png)
 
 
 Veränderte Tabellen
@@ -131,24 +133,23 @@ Veränderte Tabellen
 - Hersteller wird Garn hinzugefügt, welches als Fremdschlüssel auf die Tabelle Hersteller verweist 
 - direkte Verknüpfung jedes Garns mit einem spezifischen Hersteller
 
-![Garn & Hersteller](sources/Garn + Hersteller.png)
+![Garn & Hersteller](sources/Garn_+_Hersteller.png)
 
 ![Farbgebung](sources/Farbgebung.png)
-
 - Farbgebung bleibt erhalten, Farbe wurde zu Farbnamen umbenannt
 - Nun in verbindung mit Herstellerfarbbezeichung, um allgemeine Farbnamen aus mit herstellerspezifischen Farbbezeichnungen zu kombinieren 
 
-![Farbgebung & HFB](sources/Farbgebung + HFB.png)
+![Farbgebung & HFB](sources/Farbgebung_+_HFB.png)
 
 ![Nadelstärken](sources/Nadelstärken.png)
 - Wird jetzt sowohl für Garne (Garn_Nadelstärken) als auch für Anleitungen (Anleitung_Nadelstärken) verwendet
-![Nadelstärken & Anleitung](sources/Nadelstärken + Anleitung.png)
+![Nadelstärken & Anleitung](sources/Nadelstärken_+_Anleitung.png)
 
 ![Projekt_Garn](sources/Projekt_Garn.png)
-
 - Garn_id wurde entfernt
 - Optimiert durch die Verknüpfung mit Herstellerfarbbezeichnung, um Farbinformationen auf Projektebene einzubeziehen
-![Projekt_Garn & HFB](sources/Projekt_Garn + HFB.png)
+![Projekt_Garn & HFB](sources/Projekt_Garn_+_HFB.png)
+
 
 
 **Contraints und Beziehungen**
