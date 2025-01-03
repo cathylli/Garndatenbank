@@ -207,7 +207,7 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
   
 **View 4**
 >CREATE VIEW Projektuebersicht AS  
->SELECT p.Projekt_id, b.Vorname, b.Nachname, b.Benutzername, p.Titel AS Projekt_Titel, g.Name AS Garnname, hfb.Farbbezeichnung, h.Name >AS Hersteller, pg.Menge AS Verwendete_Menge  
+>SELECT p.Projekt_id, b.Vorname, b.Nachname, b.Benutzername, p.Titel AS Projekt_Titel, g.Name AS Garnname, hfb.Farbbezeichnung, h.Name AS Hersteller, pg.Menge AS Verwendete_Menge  
 >FROM Projekt p  
 >JOIN Projekt_Garn pg ON p.Projekt_id = pg.Projekt  
 >JOIN Herstellerfarbbezeichnung hfb ON pg.Farbbezeichnung = hfb.Farb_id  
