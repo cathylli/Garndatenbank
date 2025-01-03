@@ -65,8 +65,118 @@ Als Gruppe haben wir uns darauf geeinigt, für dieses Projekt etwas Kreatives zu
 ## 2.1 Normalisierung
 <small>Autor: Lisa Ayimah</small>
 
-## 2.2 Relationsschema
+Die Normalisierung ist ein Konzept des Datenbankentwurfs, das darauf abzielt, Redundanzen zu vermeiden und die Datenkonsistenz zu gewährleisten. Sie ist ein strukturierter Prozess, bei dem Tabellen und ihre Attribute in eine Form gebracht werden, die den Prinzipien des Datenbankdesigns und der Effizienz entspricht.
+
+In unserer Datenbank wurde die Normalisierung durchgeführt, um die dritte Normalform (3NF) zu erreichen.
+1.	Normalform
+-	Alle Attribute müssen atomar (keine Mehrfachwerte) und eine nicht weiter zerlegbare Dateneinheit sein
+
+Tabelle Projekt:
+#
+--> Jedes Attribut ist atomar, jedoch sind unzählige Redundanzen vorhanden.
+
+
+2.	Normalform 
+-	1. Normalform ist erfüllt
+-	Jedes Nicht-Schlüsselattribut ist von jedem Schlüsselkandidaten vollständig funktional abhängig
+
+Tabelle Projekt:
+#
+
+Tabelle Farbbezeichnung:
+#
+
+Tabelle Projekt_Garnmenge:
+#
+--> Jetzt wird auch die 2. Normalform erfüllt, jedoch ist der Benutzername transitiv abhängig von der Projekt_Nr.. Somit muss Benutzer in einer zusätzlichen Tabelle ausgelagert werden.
+
+
+3.	Normalform
+-	2. Normalform ist erfüllt
+-	Jedes Nicht-Schlüssel-Attribut ist von keinem Primärschlüssel transitiv abhängig ist. 
+
+Tabelle Projekt:
+#
+
+Tabelle Farbbezeichnung:
+#
+
+Tabelle Benutzer:
+#
+
+Tabelle Projekt_Garnmenge:
+#
+
+
+## 2.2 Relationsschema & Datenbankschema
 <small>Autor: Lisa Ayimah</small>
+
+Nach dem Abschluss der Normalisierung, haben wir uns dem Relationsschema und anschließend dem Datenbankschema gewidmet. 
+
+Das Relationsschema zeigt die Struktur der Tabellen und ihre Beziehungen zueinander. Es bildet die Grundlage für die physische Datenbankstruktur und beschreibt, wie Entitäten, Attribute und Beziehungen aus dem ER-Modell in Tabellen umgesetzt werden. Ziel dabei ist es, die logische Struktur der Daten effizient und konsistent zu gestalten und auf die spätere Implementierung vorzubereiten.
+
+Garn-Datenbank Relationsschema:
+#
+
+
+Das ursprüngliche Relationsschema bildet die Entitäten, Attribute und Beziehungen der Garn-Datenbank in logischer Form ab. Mit dem Datenbankschema wurde dieses Relationsschema in konkrete Tabellen umgesetzt, wobei auch technische Details wie Datentypen, Primärschlüssel, Fremdschlüssel und Constraints definiert wurden. Dies sorgt für die Implementierbarkeit und die Einhaltung der Datenbankanfor-derungen. 
+Zusätzlich wurden Tabellen neu hinzugefügt und einige angepasst, um die Datenstruktur zu optimieren.
+
+<underline>Neu hinzugefügte Tabellen</underline>
+#
+
+
+<underline>Veränderte Tabellen</underline>
+#
+
+•	Hersteller wird Garn hinzugefügt, welches als Fremdschlüssel auf die Tabelle Hersteller verweist 
+•	direkte Verknüpfung jedes Garns mit einem spezifischen Hersteller
+#
+
+#
+
+•	Farbgebung bleibt erhalten, Farbe wurde zu Farbnamen umbenannt
+•	Nun in verbindung mit Herstellerfarbbezeichung, um allgemeine Farbnamen aus mit herstellerspezifischen Farbbezeichnungen zu kombinieren 
+#
+
+#
+•	Wird jetzt sowohl für Garne (Garn_Nadelstärken) als auch für Anleitungen (Anleitung_Nadelstärken) verwendet.
+#
+
+#
+
+•	Garn_id wurde entfernt
+•	Optimiert durch die Verknüpfung mit Herstellerfarbbezeichnung, um Farbinformationen auf Projektebene einzubeziehen.
+#
+
+
+<underline>Contraints und Beziehungen</underline>
+
+<bold>Fremdschlüssel:</bold>
+Definiert für fast alle Tabellen, um die Datenintegrität sicherzustellen.
+•	Bsp.: Hersteller und Material sind durch Fremdschlüssel in den Tabellen Garn und Materialzusammensetzung eingebunden.
+
+<bold>Contraints</bold>
+<bold>•	CHECK-Constraints sorgen für valide Wertebereiche</bold>
+•	Bsp.:
+  o	Technik (Anleitung): Nur die Werte stricken oder häkeln sind erlaubt.
+  o	Schwierigkeitsgrad (Anleitung): Nur Werte von 1 bis 5 sind zulässig.
+  o	Vollendet (Projekt): Nur True oder FALSE zulässig
+  o	Nadelstärke (Garn_Nadelstärken): Darf nur einen positiven Wert haben
+
+
+<bold>ON DELETE / ON UPDATE:</bold>
+Für die Konsistenz der Datenbank wurden spezifische Aktionen definiert:
+<bold>•	ON DELETE CASCADE:</bold>
+  o	Beim Löschen eines Eintrags in Garn werden alle zugehörigen Einträge in der Tabelle Materialzusammensetzung ebenfalls gelöscht.
+  o	Beim Löschen eines Eintrags in Projekt, werden alle zugehörigen Einträge in Projekt:_Garn und Projekt_Anleitung gelöscht.
+<bold>•	ON DELETE SET NULL:</bold>
+  o	Bei der Löschung eines  Eintrags in Anleitung wird der zugehörige Eintrag in der Tabelle Projekt auf NULL gesetzt.
+  o	Bei der Löschung eines Eintrags in Kategorie wird der zugehörige Eintrag in der Tabelle Anleitung auf NULL gesetzt.
+<bold>•	ON UPDATE CASCADE:</bold>
+  o	Wenn der Primärschlüssel (Hersteller_ID) in der Tabelle Hersteller geändert wird, passen sich die entsprechenden Fremdschlüssel in der Tabelle Garn automatisch an.
+  o	Wenn ein Primärschlüssel (Farbgebungs_ID) in der Tabelle Farbgebung geändert wird, passen sich die entsprechenden Fremdschlüssel in der Tabelle Herstellerfarbbezeichnung automatisch an.
+
 
 ## 2.3 SQL-Dump File
 <small>Autor: Catharina Hoppensack</small>
