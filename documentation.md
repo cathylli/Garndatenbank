@@ -152,20 +152,20 @@ Veränderte Tabellen
 #
 
 
-<u>Contraints und Beziehungen</u>
+**Contraints und Beziehungen**
 
 <b>Fremdschlüssel:</b>
 Definiert für fast alle Tabellen, um die Datenintegrität sicherzustellen.
 - Bsp.: Hersteller und Material sind durch Fremdschlüssel in den Tabellen Garn und Materialzusammensetzung eingebunden
 
 <b>Contraints</b>
-- CHECK-Constraints sorgen für valide Wertebereiche</bold>
-  - Bsp.:
+- CHECK-Constraints:
+  - sorgen für valide Wertebereiche</bold>
+  - Beispiele:
     - Technik (Anleitung): Nur die Werte stricken oder häkeln sind erlaubt.
     - Schwierigkeitsgrad (Anleitung): Nur Werte von 1 bis 5 sind zulässig.
     - Vollendet (Projekt): Nur True oder FALSE zulässig
     - Nadelstärke (Garn_Nadelstärken): Darf nur einen positiven Wert haben
-
 
 <b>ON DELETE / ON UPDATE:</b>
 Für die Konsistenz der Datenbank wurden spezifische Aktionen definiert:
