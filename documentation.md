@@ -356,9 +356,7 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >JOIN Benutzer b ON b.Benutzer_id = p.Benutzer  
 >ORDER BY p.Titel, h.Name, g.Name;  
 
-SELECT Projekt_Titel, Garnname, Farbbezeichnung
-FROM Projektuebersicht
-WHERE Garnname = 'Merinowolle';
+>>SELECT Projekt_Titel, Garnname, Farbbezeichnung FROM Projektuebersicht WHERE Garnname = 'Merinowolle';
 
 
 # 4 Erweiterbarkeit und Erkenntnisse
