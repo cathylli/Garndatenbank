@@ -59,21 +59,21 @@ Als Gruppe haben wir uns darauf geeinigt, für dieses Projekt etwas Kreatives zu
 
 Die Formulierung von Anforderungen ist ein entscheidender Schritt bei der Erstellung der Datenbank. Durch eine Anforderungserhebung erhält man mehr Klarheit über die Ziele der Datenbank und gewinnt ein besseres Verständnis dafür, welche Elemente im ER-Diagramm enthalten sein sollen und was optimiert werden kann. Hier sind die grundlegenden Anforderungen an unsere Datenbank: 
 
-Jede Anleitung hat einen bestimmten Schwierigkeitsgrad, Titel, eine Größenrange, Bewertungen, Garnempfehlungen, zu verbrauchende Garnmenge (Abhängig von der Größe), Designer, PDF-Anleitung, Kategorie (Pullover, Strickjacke, Mütze, Accessoire, usw.), Handwerkstechnik (stricken, häkeln), Beispielbilder
-Jedes von Benutzern hochgeladene Projekt verweist auf eine Anleitung und das verwendete Garn
-Jedes Projekt hat eine Beschreibung, einen Titel, Fotos, Status (abgeschlossen oder noch in Bearbeitung)
-Nicht jede Nadelstärke kann für jede Anleitung genutzt werden.
-Jedes Projekt benötigt eine bestimmte Garnmenge.
-Für jede Anleitung wird eine bestimmte Nadelstärke benötigt.
-Jedes Projekt kann mit verschiedenen Farben durchgeführt werden.
-Jede Anleitung kann auf verschiedenen Quellen zu finden sein.
-Jeder Nutzer muss sich registrieren und bekommt eine Nutzer-ID.
-Jeder Nutzer muss persönliche Daten wie: Name, Alter, Geschlecht, E-Mail, Passwort angeben.
-Jede Anleitung wurde von einem Autor/Designer geschrieben
-Benutzer laden eigene Projekte hoch
-Benutzer kaufen Anleitungen
-Anleitungen können mehrere Garne empfehlen
-Ein Garn hat einen Hersteller, einen Namen, Preis, Lauflänge pro 50g, empfohlene Nadelstärke, Materialzusammensetzung und kann verschiedene Farben haben
+- Jede Anleitung hat einen bestimmten Schwierigkeitsgrad, Titel, eine Größenrange, Bewertungen, Garnempfehlungen, zu verbrauchende Garnmenge (Abhängig von der Größe), Designer, PDF-Anleitung, Kategorie (Pullover, Strickjacke, Mütze, Accessoire, usw.), Handwerkstechnik (stricken, häkeln), Beispielbilder
+- Jedes von Benutzern hochgeladene Projekt verweist auf eine Anleitung und das verwendete Garn
+- Jedes Projekt hat eine Beschreibung, einen Titel, Fotos, Status (abgeschlossen oder noch in Bearbeitung)
+- Nicht jede Nadelstärke kann für jede Anleitung genutzt werden.
+- Jedes Projekt benötigt eine bestimmte Garnmenge.
+- Für jede Anleitung wird eine bestimmte Nadelstärke benötigt.
+- Jedes Projekt kann mit verschiedenen Farben durchgeführt werden.
+- Jede Anleitung kann auf verschiedenen Quellen zu finden sein.
+- Jeder Nutzer muss sich registrieren und bekommt eine Nutzer-ID.
+- Jeder Nutzer muss persönliche Daten wie: Name, Alter, Geschlecht, E-Mail, Passwort angeben.
+- Jede Anleitung wurde von einem Autor/Designer geschrieben
+- Benutzer laden eigene Projekte hoch
+- Benutzer kaufen Anleitungen
+- Anleitungen können mehrere Garne empfehlen
+- Ein Garn hat einen Hersteller, einen Namen, Preis, Lauflänge pro 50g, empfohlene Nadelstärke, Materialzusammensetzung und kann verschiedene Farben haben
 
 Während des Entwicklungsprozesses des ER-Diagramms und Analyse der gesammelten Anforderungen wurden nicht alle Attribute und Beziehungen übernommen, einige davon wurden als überflüssig oder nicht relevant eingestuft und daher weggelassen.  
 
