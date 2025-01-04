@@ -57,6 +57,28 @@ Als Gruppe haben wir uns darauf geeinigt, für dieses Projekt etwas Kreatives zu
 ## 1.3 Anforderungserhebung
 <small>Autor: Mariia Lamberg</small>
 
+Die Formulierung von Anforderungen ist ein entscheidender Schritt bei der Erstellung der Datenbank. Durch eine Anforderungserhebung erhält man mehr Klarheit über die Ziele der Datenbank und gewinnt ein besseres Verständnis dafür, welche Elemente im ER-Diagramm enthalten sein sollen und was optimiert werden kann. Hier sind die grundlegenden Anforderungen an unsere Datenbank: 
+
+Jede Anleitung hat einen bestimmten Schwierigkeitsgrad, Titel, eine Größenrange, Bewertungen, Garnempfehlungen, zu verbrauchende Garnmenge (Abhängig von der Größe), Designer, PDF-Anleitung, Kategorie (Pullover, Strickjacke, Mütze, Accessoire, usw.), Handwerkstechnik (stricken, häkeln), Beispielbilder
+Jedes von Benutzern hochgeladene Projekt verweist auf eine Anleitung und das verwendete Garn
+Jedes Projekt hat eine Beschreibung, einen Titel, Fotos, Status (abgeschlossen oder noch in Bearbeitung)
+Nicht jede Nadelstärke kann für jede Anleitung genutzt werden.
+Jedes Projekt benötigt eine bestimmte Garnmenge.
+Für jede Anleitung wird eine bestimmte Nadelstärke benötigt.
+Jedes Projekt kann mit verschiedenen Farben durchgeführt werden.
+Jede Anleitung kann auf verschiedenen Quellen zu finden sein.
+Jeder Nutzer muss sich registrieren und bekommt eine Nutzer-ID.
+Jeder Nutzer muss persönliche Daten wie: Name, Alter, Geschlecht, E-Mail, Passwort angeben.
+Jede Anleitung wurde von einem Autor/Designer geschrieben
+Benutzer laden eigene Projekte hoch
+Benutzer kaufen Anleitungen
+Anleitungen können mehrere Garne empfehlen
+Ein Garn hat einen Hersteller, einen Namen, Preis, Lauflänge pro 50g, empfohlene Nadelstärke, Materialzusammensetzung und kann verschiedene Farben haben
+
+Während des Entwicklungsprozesses des ER-Diagramms und Analyse der gesammelten Anforderungen wurden nicht alle Attribute und Beziehungen übernommen, einige davon wurden als überflüssig oder nicht relevant eingestuft und daher weggelassen.  
+
+Für die Anleitungen wurden die grundlegende Attribute übernommen. Auf die Größenrange, zu verbrauchte Garnmenge, Bewertungen, PDF-Anleitungen, Beispielbilder und Quellen wurde jedoch verzichtet.  Es wurde außerdem entschieden, dass keine Informationen zu Alter und Geschlecht der Benutzer erforderlich sind und daher nicht “erfasst” werden müssen. Bei den Projekten wurde auf die Einbindung von Fotos verzichtet. Ebenso wurde die Möglichkeit, Anleitungen direkt zu kaufen, nicht umgesetzt. 
+
 ## 1.4 ER-Diagramm und Kurzerläuterung
 <small>Autor: Mariia Lamberg</small>
 
