@@ -355,7 +355,8 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >JOIN Farbgebung f ON hfb.Farbgebung = f.Farbgebungs_id  
 >JOIN Benutzer b ON b.Benutzer_id = p.Benutzer  
 >ORDER BY p.Titel, h.Name, g.Name;  
-
+  
+>>**Beispielabfrage**  
 >>SELECT Projekt_Titel, Garnname, Farbbezeichnung FROM Projektuebersicht WHERE Garnname = 'Merinowolle';
 
 
