@@ -82,6 +82,29 @@ Für die Anleitungen wurden die grundlegende Attribute übernommen. Auf die Grö
 ## 1.4 ER-Diagramm und Kurzerläuterung
 <small>Autor: Mariia Lamberg</small>
 
+
+Das ist eine finale Version des ER-Diagramm für das Projekt, die nach allen nötigen Anpassungen erstellt wurde. Das Ziel des Modells ist es, die Struktur der Datenbank zu erklären und die Verknüpfungen zwischen den Entitäten anschaulich darzustellen. 
+
+![ER-Modell final](sources/ER-Modell_final.png)
+
+Hier sind die zentralen Entitäten beschrieben und die problematischen Stellen erläutert. 
+
+Entität Anleitungen
+
+Eines der wichtigsten Ziele unserer Datenbank ist, die passenden Anleitungen nach unterschiedlichen Kriterien/Filtern zu finden. Die Entität Anleitung speichert Informationen wie Titel, Technik, Kategorie und Schwierigkeitsgrad. Anleitungen können mehrere Garne empfehlen, wobei die Beziehung Garn verwendet in Anleitung die Verknüpfung zwischen den zentralen Entitäten Anleitung und Garn bildet. Anleitungs ID dient als Primärschlüssel.
+
+Entität Garn
+
+Jedes Garn wird durch die Garn ID eindeutig identifiziert und unterscheidet sich im Namen, Preis, Lauflänge und der Materialzusammensetzung. Darüber hinaus wird auch die Information über den Hersteller gespeichert. 
+
+Entitäten Farbgebung und Farbzeichnung
+
+Eine Herausforderung bestand darin, dass jeder Hersteller eigene Farbbezeichnungen verwendet. Die Entität Farbgebung ermöglicht es, das Problem zu lösen. Die Herstellerfarbbezeichnungen wurden durch die Farben aus der Tabelle Farbgebung kategorisiert. Die Nutzer der Datenbank können die Garne direkt anhand der standardisierten Farben (rot, grün usw.) suchen. 
+
+Entitäten Projekte und Benutzer
+
+Jeder Benutzer registriert sich mit seinem Namen, Benutzernamen, E-mail Adresse und Passwort. Jeder Benutzer kann dann die Projekte erstellen. Jedes  Projekt basiert auf einer Anleitung und beinhaltet Informationen über das verwendete Garn. Es sollte an dieser Stelle noch angemerkt werden, dass die Projekte mit Garnen gefertigt werden können, die nicht direkt aus den Empfehlungen der Anleitungen stammen.
+
 # 2 Implementierung
 
 ## 2.1 Normalisierung
