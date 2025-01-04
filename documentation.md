@@ -346,7 +346,7 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >LEFT JOIN Projekt ON Benutzer.Benutzer_id = Projekt.Benutzer WHERE Projekt.Projekt_id IS NULL; 
 
 >>**Beispielabfrage:** 
->>SELECT * FROM BenutzerOhneProjekt WHERE Vorname LIKE 'B%';
+>>SELECT * FROM BenutzerOhneProjekt WHERE Vorname LIKE 'J%';
 
   
 **View 2**  
@@ -377,22 +377,27 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 
   
 **View 4**
+  
 >CREATE VIEW Projektuebersicht AS  
->SELECT p.Projekt_id, b.Vorname, b.Nachname, b.Benutzername, p.Titel AS Projekt_Titel, g.Name AS Garnname, hfb.Farbbezeichnung, h.Name AS Hersteller, pg.Menge AS Verwendete_Menge  
+>SELECT p.Projekt_id, b.Vorname, b.Nachname, b.Benutzername, p.Titel AS >Projekt_Titel, p.vollendet, g.Name AS Garnname, hfb.Farbbezeichnung, h.Name AS >Hersteller, pg.Menge AS Verwendete_Menge, a.Anleitung_ID, a.Titel AS Anleitung
 >FROM Projekt p  
 >JOIN Projekt_Garn pg ON p.Projekt_id = pg.Projekt  
 >JOIN Herstellerfarbbezeichnung hfb ON pg.Farbbezeichnung = hfb.Farb_id  
 >JOIN Garn g ON hfb.Garn = g.Garn_id  
 >JOIN Hersteller h ON g.Hersteller = h.Hersteller_ID  
->JOIN Farbgebung f ON hfb.Farbgebung = f.Farbgebungs_id  
->JOIN Benutzer b ON b.Benutzer_id = p.Benutzer  
->ORDER BY p.Titel, h.Name, g.Name;  
-
->>**Beispielabfrage:** 
->>SELECT Projekt_Titel, Garnname, Farbbezeichnung FROM Projektuebersicht WHERE Garnname = 'Bamboo Wool';
-
-
-
+>JOIN Benutzer b ON b.Benutzer_id = p.Benutzer
+>JOIN Anleitung a ON a.Anleitung_ID = p.Anleitung
+>ORDER BY p.Titel, h.Name, g.Name;
+  
+>>**Beispielabfragen:** 
+>>SELECT Projekt_Titel, Garnname, Farbbezeichnung FROM Projektuebersicht WHERE Garnname = 'Soft Bamboo';
+  
+>>SELECT * FROM Projektuebersicht  
+>>WHERE vollendet = true;
+  
+>>SELECT * FROM Projektuebersicht  
+>>WHERE p.vollendet = false;
+  
 # 4 Erweiterbarkeit und Erkenntnisse
 <small>Autor: Catharina Hoppensack</small>
 
