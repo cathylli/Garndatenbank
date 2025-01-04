@@ -346,7 +346,8 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >LEFT JOIN Projekt ON Benutzer.Benutzer_id = Projekt.Benutzer WHERE Projekt.Projekt_id IS NULL; 
 
 >>**Beispielabfrage:**  
->>SELECT * FROM BenutzerOhneProjekt WHERE Vorname LIKE 'J%';
+>>SELECT * FROM BenutzerOhneProjekt  
+>>WHERE Vorname LIKE 'J%';
 
   
 **View 2**  
@@ -362,7 +363,8 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >>FROM GarneFürAnleitung  
 >>WHERE Anleitung = 'Häkel-Socken für Kinder';
   
->>SELECT * FROM GarneFürAnleitung WHERE Anleitung ILIKE '%schal%';
+>>SELECT * FROM GarneFürAnleitung  
+>>WHERE Anleitung ILIKE '%schal%';
   
   
 **View 3**
@@ -373,8 +375,8 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >ORDER BY h.Name, g.Name;
 
 >>**Beispielabfrage:**  
->>SELECT * FROM GarnUebersicht WHERE Herstellername = 'Prym';
-
+>>SELECT * FROM GarnUebersicht  
+>>WHERE Herstellername = 'Prym';
   
 **View 4**
   
@@ -390,13 +392,14 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >ORDER BY p.Titel, h.Name, g.Name;
   
 >>**Beispielabfragen:**  
->>SELECT Projekt_Titel, Garnname, Farbbezeichnung FROM Projektuebersicht WHERE Garnname = 'Soft Bamboo';
+>>SELECT Projekt_Titel, Garnname, Farbbezeichnung  
+>>FROM Projektuebersicht WHERE Garnname = 'Soft Bamboo';
   
 >>SELECT * FROM Projektuebersicht  
 >>WHERE vollendet = true;
   
 >>SELECT * FROM Projektuebersicht  
->>WHERE p.vollendet = false;
+>>WHERE vollendet = false;
   
 # 4 Erweiterbarkeit und Erkenntnisse
 <small>Autor: Catharina Hoppensack</small>
