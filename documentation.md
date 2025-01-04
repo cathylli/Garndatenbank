@@ -320,7 +320,11 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >CREATE VIEW BenutzerOhneProjekt AS  
 >SELECT Benutzer_id, Benutzer.Vorname, Benutzer.Nachname, Benutzer.e_mail, Benutzer.benutzername  
 >FROM Benutzer  
->LEFT JOIN Projekt ON Benutzer.Benutzer_id = Projekt.Benutzer WHERE Projekt.Projekt_id IS NULL;  
+>LEFT JOIN Projekt ON Benutzer.Benutzer_id = Projekt.Benutzer WHERE Projekt.Projekt_id IS NULL; 
+
+>>**Beispielabfrage** 
+>>SELECT * FROM BenutzerOhneProjekt WHERE Vorname LIKE 'B%';
+
   
 **View 2**  
 >CREATE VIEW GarneFürAnleitung AS 
@@ -337,12 +341,17 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
   
 >>SELECT * FROM GarneFürAnleitung WHERE Anleitung ILIKE '%schal%';
   
+  
 **View 3**
 >CREATE VIEW GarnUebersicht AS  
 >SELECT g.garn_id, g.name AS Garnname, h.name AS Herstellername, g.preis, g.lauflänge   
 >FROM Garn g  
 >JOIN Hersteller h ON g.Hersteller = h.Hersteller_id  
 >ORDER BY h.Name, g.Name;
+
+>>**Beispielabfrage** 
+>>SELECT * FROM GarnUebersicht WHERE Herstellername = 'Prym';
+
   
 **View 4**
 >CREATE VIEW Projektuebersicht AS  
@@ -355,9 +364,10 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >JOIN Farbgebung f ON hfb.Farbgebung = f.Farbgebungs_id  
 >JOIN Benutzer b ON b.Benutzer_id = p.Benutzer  
 >ORDER BY p.Titel, h.Name, g.Name;  
-  
->>**Beispielabfrage**  
->>SELECT Projekt_Titel, Garnname, Farbbezeichnung FROM Projektuebersicht WHERE Garnname = 'Merinowolle';
+
+>>**Beispielabfrage** 
+>>SELECT Projekt_Titel, Garnname, Farbbezeichnung FROM Projektuebersicht WHERE Garnname = 'Bamboo Wool';
+
 
 
 # 4 Erweiterbarkeit und Erkenntnisse
