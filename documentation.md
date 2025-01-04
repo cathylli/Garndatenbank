@@ -322,7 +322,7 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >FROM Benutzer  
 >LEFT JOIN Projekt ON Benutzer.Benutzer_id = Projekt.Benutzer WHERE Projekt.Projekt_id IS NULL; 
 
->>**Beispielabfrage** 
+>>**Beispielabfrage:** 
 >>SELECT * FROM BenutzerOhneProjekt WHERE Vorname LIKE 'B%';
 
   
@@ -334,7 +334,7 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >JOIN Anleitung ON Anleitung_Garnempfehlung.Anleitung = Anleitung.Anleitung_id 
 >JOIN Hersteller ON Hersteller.Hersteller_id = Garn.Hersteller;
   
->>**Beispielabfragen**  
+>>**Beispielabfragen:**  
 >>SELECT Garnname, Garnhersteller  
 >>FROM GarneFürAnleitung  
 >>WHERE Anleitung = 'Häkel-Socken für Kinder';
@@ -349,7 +349,7 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >JOIN Hersteller h ON g.Hersteller = h.Hersteller_id  
 >ORDER BY h.Name, g.Name;
 
->>**Beispielabfrage** 
+>>**Beispielabfrage:** 
 >>SELECT * FROM GarnUebersicht WHERE Herstellername = 'Prym';
 
   
@@ -365,7 +365,7 @@ Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte s
 >JOIN Benutzer b ON b.Benutzer_id = p.Benutzer  
 >ORDER BY p.Titel, h.Name, g.Name;  
 
->>**Beispielabfrage** 
+>>**Beispielabfrage:** 
 >>SELECT Projekt_Titel, Garnname, Farbbezeichnung FROM Projektuebersicht WHERE Garnname = 'Bamboo Wool';
 
 
