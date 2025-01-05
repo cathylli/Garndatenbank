@@ -6,7 +6,7 @@ Im Ordner **sources** befinden sich die Bilddateien aus der _documentation.md_, 
   
 ## Anwendungsfall
 
-Die Garndatenbank dient dem Zweck passende Anleitungen in Abhängigkeit gewünschter Filterkriterien zu finden. Darüber hinaus können Garne und Anleitungen mit hochgeladenen Projekten anderer Benutzer in Verbindung gebracht werden. So können Strick- und Häkelfreudige sich Inspiration und Referenzen einholen. Sie speichert also Garne, Anleitungen und Projekte von Benutzern.
+Die Garndatenbank dient dem Zweck passende Anleitungen in Abhängigkeit gewünschter Filterkriterien zu finden. Darüber hinaus können Garne und Anleitungen mit hochgeladenen Projekten anderer Benutzer in Verbindung gebracht werden. So können Strick- und Häkelfreudige sich Inspiration und Referenzen einholen. Sie speichert also Garne, Anleitungen und Benutzerprojekte.
 
 ## Projektgruppe
 
