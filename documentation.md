@@ -332,8 +332,11 @@ Enduser1 hat folgende Rechte:
 - Berechtigung zum Abrufen, Einfügen, Ändern und Löschen von Daten in allen Tabellen,
 - Berechtigung, alle Rechte weiterzugeben.
 
+Zusätzlich haben wir eine weitere Benutzerrolle erstellt. Unser Enduser3 hat nur ein Leserecht auf unsere Datenbank.
+
 Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte sind unter Rollenkonzepte und Rechteverwaltung zu finden
 
+ 
 
 ## 3.2 Beispielabfragen und Views
 <small>Autoren: Ngoc Anh Anna Tran, Lisa Ayimah, Catharina Hoppensack</small>
