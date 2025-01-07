@@ -317,10 +317,15 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 
 ## 3.1 Rollenkonzepte und Rechte
 <small>Autor: Ngoc Anh Anna Tran</small>
-  
-Für unsere Datenbank haben wir zusätzlich drei verschiedene „User“ hinzugefügt. Diese haben wir über die HTW-Datenbank OCEAN erstellt.
 
-Der Projektadmin hat folgende Rechte:
+Für die Datenbank haben wir vier verschiedene Benutzerrollen mit spezifischen Berechtigungen erstellt. Die Benutzer wurden über die HTW-Datenbank OCEAN angelegt und mit unterschiedlichen Rechten ausgestattet:
+
+1. Projektadmin
+2. Enduser1
+3. Enduser2
+4. Enduser3  
+
+Projektadmin hat folgende Rechte:
 
 - Berechtigung zum Erstellen von relationalen Tabellen und Views,
 - Berechtigung, sich mit der Datenbank zu verbinden,
@@ -337,7 +342,7 @@ Enduser2 hat zunächst keine Rechte, bekommt dann vom projectadmin das Recht, al
 Zusätzlich haben wir eine weitere Benutzerrolle erstellt. Unser Enduser3 hat nur ein Leserecht auf unsere Datenbank.
 
 Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte sind unter Rollenkonzepte und Rechteverwaltung zu finden
-
+Die SQL-Befehle, Tests der Rechte sowie die Ergebnisse der verschiedenen User sind im Ordner "sources" unter "Rollenkonzepte und Rechteverwaltung" dokumentiert.
  
 
 ## 3.2 Beispielabfragen und Views
