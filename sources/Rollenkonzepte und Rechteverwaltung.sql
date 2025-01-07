@@ -24,7 +24,8 @@ REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_enduser1;
 
 -- Rechte für enduser2:
 GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_enduser2;
-
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser2;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO garndatenbank_final_enduser2;
 
 
 
