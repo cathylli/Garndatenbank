@@ -343,6 +343,11 @@ Zusätzlich haben wir eine weitere Benutzerrolle erstellt. Unser Enduser3 hat nu
 
 Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte sind unter Rollenkonzepte und Rechteverwaltung zu finden
 Die SQL-Befehle, Tests der Rechte sowie die Ergebnisse der verschiedenen User sind im Ordner "sources" unter "Rollenkonzepte und Rechteverwaltung" dokumentiert.
+
+Um auf die Datenbank zu kommen, muss man folgenden Connection String auf PostgreSQL eingeben: psql -U s0589913 -h psql.f4.htw-berlin.de -p 5432 -d garndatenbank_final
+
+![User der Datenbank](https://gitlab.rz.htw-berlin.de/Catharina.Hoppensack/garndatenbank/-/raw/main/sources/User.png?ref_type=heads)
+
  
 
 ## 3.2 Beispielabfragen und Views
