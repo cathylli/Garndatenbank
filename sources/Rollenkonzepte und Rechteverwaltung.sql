@@ -81,7 +81,7 @@ REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_enduser2;
 SELECT * FROM testtabelle;
 
 
--- AUfgabe 4
+-- Aufgabe 4: Vergeben Sie diesmal sowohl als projectadmin als auch als enduser1 anenduser2 erneutdas Recht, alle Tabellen abzufragen
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser2;
 SELECT * FROM testtabelle;
 
@@ -105,7 +105,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO garndatenban
 
 
 
--- Wechsel der Nutzer 
+-- Befehl um Nutzer zu Wechseln 
 
 \c garndatenbank_final garndatenbank_final_owner 
 \c garndatenbank_final garndatenbank_final_projectadmin 
