@@ -1,4 +1,45 @@
--- Rechte für projectadmin:
+-- Zu Bgeinn als Owner anmelden und die Rechte für alle Benutzer außer dem Owner entziehen  
+REVOKE ALL ON DATABASE garndatenbank_final FROM garndatenbank_final_projectadmin;
+REVOKE ALL ON DATABASE garndatenbank_final FROM garndatenbank_final_enduser1;
+REVOKE ALL ON DATABASE garndatenbank_final FROM garndatenbank_final_enduser2;
+REVOKE ALL ON DATABASE garndatenbank_final FROM garndatenbank_final_enduser3;
+
+REVOKE ALL ON SCHEMA public FROM garndatenbank_final_projectadmin;
+REVOKE ALL ON SCHEMA public FROM garndatenbank_final_enduser1;
+REVOKE ALL ON SCHEMA public FROM garndatenbank_final_enduser2;
+REVOKE ALL ON SCHEMA public FROM garndatenbank_final_enduser3;
+
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_projectadmin;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_enduser1;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_enduser2;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_enduser3;
+
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM garndatenbank_final_projectadmin;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM garndatenbank_final_enduser1;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM garndatenbank_final_enduser2;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM garndatenbank_final_enduser3;
+
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM garndatenbank_final_projectadmin;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM garndatenbank_final_enduser1;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM garndatenbank_final_enduser2;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM garndatenbank_final_enduser3;
+
+
+REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_projectadmin;
+REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_enduser1;
+REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_enduser2;
+REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_enduser3;
+
+
+REVOKE ALL ON DATABASE garndatenbank_final FROM public;
+REVOKE ALL ON SCHEMA public FROM public;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM public;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM public;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM public;
+
+
+
+-- Als Owner Rechte an projectadmin geben:
 GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_projectadmin;
 
 GRANT TEMP ON DATABASE garndatenbank_final TO garndatenbank_final_projectadmin;
@@ -14,7 +55,7 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_projectadmin 
 
 
 
--- Rechte für enduser1:
+-- Als Owner Rechte an enduser1:
 GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_enduser1;
 GRANT USAGE ON SCHEMA public TO garndatenbank_final_enduser1;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser1 WITH GRANT OPTION;
@@ -22,7 +63,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE O
 REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_enduser1;
 
 
--- Rechte für enduser2:
+-- Als Projectadmin Rechte an enduser2 geben:
 GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_enduser2;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser2;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO garndatenbank_final_enduser2;
@@ -51,19 +92,6 @@ DELETE FROM TestTabelle WHERE TestID = 1;
 CREATE ROLE new_user WITH LOGIN PASSWORD 'password';
 DROP DATABASE garndatenbank_final;
 
--- Beispiel für enduser1
--- Teste, ob `enduser1` einen Datensatz einfügen kann 
-INSERT INTO TestTabelle (TestName) VALUES ('Test3');
-
--- Teste, ob `enduser1` einen Datensatz ändern kann 
-UPDATE TestTabelle SET TestName = 'TestUpdatedByEndUser' WHERE TestID = 2; 
-
--- Teste, ob `enduser1` einen Datensatz löschen kann 
-DELETE FROM TestTabelle WHERE TestID = 2; 
-
-UPDATE Hersteller
-SET Name = 'Lana Grossa'
-WHERE Hersteller_ID = 1;
 
 /* Befehl für die Aufgabe "Verbinden Sie sich mit Ihrer Datenbank als projectadmin (an der Kommandozeile mit Befehl \c databasename username) und vergeben Sie als projectadmin an enduser2 das Recht, alle Tabellen per SELECT abzufragen.
 Zeigen Sie danach beispielhaft, dass enduser2 nun Tabellen abfragen kann. Entziehen Sie enduser1 dieses Recht wieder und zeigen Sie, dass enduser1 die Tabellen nun nicht mehr abfragen kann." */
@@ -107,10 +135,12 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO garndatenban
 
 -- Befehl um Nutzer zu Wechseln 
 
-\c garndatenbank_final garndatenbank_final_owner 
-\c garndatenbank_final garndatenbank_final_projectadmin 
-\c garndatenbank_final garndatenbank_final_enduser1 
-\c garndatenbank_final garndatenbank_final_enduser2 
+\c garndatenbank_final garndatenbank_final_owner s90lRvykF
+\c garndatenbank_final garndatenbank_final_projectadmin 4uJNxvYwv
+\c garndatenbank_final garndatenbank_final_enduser1 lkE0dhc9I
+\c garndatenbank_final garndatenbank_final_enduser2 OqTzTUvKt
+\c garndatenbank_final garndatenbank_final_enduser3 TKo0dJXQK
+
 
 
 
