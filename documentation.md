@@ -318,12 +318,12 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 ## 3.1 Rollenkonzepte und Rechte
 <small>Autor: Ngoc Anh Anna Tran</small>
 
-Für die Datenbank haben wir vier verschiedene Benutzerrollen mit spezifischen Berechtigungen erstellt. Die Benutzer wurden über die HTW-Datenbank OCEAN angelegt und mit unterschiedlichen Rechten ausgestattet:
+Für die Datenbank haben wir vier verschiedene Benutzerrollen mit spezifischen Berechtigungen erstellt. Die Benutzer wurden über die HTW-Datenbank OCEAN angelegt und mit unterschiedlichen Rechten ausgestattet.
 
-1. Projektadmin
-2. Enduser1
-3. Enduser2
-4. Enduser3  
+Um auf die Datenbank zu kommen, muss man folgenden Connection String auf PostgreSQL eingeben: psql -U s0589913 -h psql.f4.htw-berlin.de -p 5432 -d garndatenbank_final
+
+![User der Datenbank](https://gitlab.rz.htw-berlin.de/Catharina.Hoppensack/garndatenbank/-/raw/main/sources/User.png?ref_type=heads)
+
 
 Projektadmin hat folgende Rechte:
 
@@ -341,13 +341,16 @@ Enduser2 hat zunächst keine Rechte, bekommt dann vom projectadmin das Recht, al
 
 Zusätzlich haben wir eine weitere Benutzerrolle erstellt. Unser Enduser3 hat nur ein Leserecht auf unsere Datenbank.
 
-Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte sind unter Rollenkonzepte und Rechteverwaltung zu finden
-Die SQL-Befehle, Tests der Rechte sowie die Ergebnisse der verschiedenen User sind im Ordner "sources" unter "Rollenkonzepte und Rechteverwaltung" dokumentiert.
+Die Abfragen und Befehle, Tests der Rechte sowie die Ergebnisse der verschiedenen User sind im Ordner "sources" unter "Rollenkonzepte und Rechteverwaltung" dokumentiert.
 
-Um auf die Datenbank zu kommen, muss man folgenden Connection String auf PostgreSQL eingeben: psql -U s0589913 -h psql.f4.htw-berlin.de -p 5432 -d garndatenbank_final
 
-![User der Datenbank](https://gitlab.rz.htw-berlin.de/Catharina.Hoppensack/garndatenbank/-/raw/main/sources/User.png?ref_type=heads)
+Mit den folgenden Befehlen und Passwörtern kann man die User wechseln:
 
+\c garndatenbank_final garndatenbank_final_owner - Passwort: s90lRvykF
+\c garndatenbank_final garndatenbank_final_projectadmin - Passwort: 4uJNxvYwv
+\c garndatenbank_final garndatenbank_final_enduser1 - Passwort: lkE0dhc9I
+\c garndatenbank_final garndatenbank_final_enduser2 - Passwort: OqTzTUvKt
+\c garndatenbank_final garndatenbank_final_enduser3 - Passwort: TKo0dJXQK
  
 
 ## 3.2 Beispielabfragen und Views
