@@ -164,15 +164,14 @@ Garn-Datenbank Relationsschema:
 ![Relationsschema](sources/Relationsschema.png)
 
 
-
 Das ursprüngliche Relationsschema bildet die Entitäten, Attribute und Beziehungen der Garn-Datenbank in logischer Form ab. Mit dem Datenbankschema wurde dieses Relationsschema in konkrete Tabellen umgesetzt, wobei auch technische Details wie Datentypen, Primärschlüssel, Fremdschlüssel und Constraints definiert wurden. Dies sorgt für die Implementierbarkeit und die Einhaltung der Datenbankanfor-derungen. 
 Zusätzlich wurden Tabellen neu hinzugefügt und einige angepasst, um die Datenstruktur zu optimieren.
 
-<u>Neu hinzugefügte Tabellen</u>
+Neu hinzugefügte Tabellen:
 ![Neue Tabellen](sources/Neue_Tabellen.png)
 
 
-Veränderte Tabellen
+Veränderte Tabellen:
 ![Garn_id](sources/Garn_id.png)
 
 - Hersteller wird Garn hinzugefügt, welches als Fremdschlüssel auf die Tabelle Hersteller verweist 
