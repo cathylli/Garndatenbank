@@ -346,11 +346,11 @@ Die Abfragen und Befehle, Tests der Rechte sowie die Ergebnisse der verschiedene
 
 Mit den folgenden Befehlen und Passwörtern kann man die User wechseln:
 
-\c garndatenbank_final garndatenbank_final_owner - Passwort: s90lRvykF
-\c garndatenbank_final garndatenbank_final_projectadmin - Passwort: 4uJNxvYwv
-\c garndatenbank_final garndatenbank_final_enduser1 - Passwort: lkE0dhc9I
-\c garndatenbank_final garndatenbank_final_enduser2 - Passwort: OqTzTUvKt
-\c garndatenbank_final garndatenbank_final_enduser3 - Passwort: TKo0dJXQK
+- \c garndatenbank_final garndatenbank_final_owner - Passwort: s90lRvykF
+- \c garndatenbank_final garndatenbank_final_projectadmin - Passwort: 4uJNxvYwv
+- \c garndatenbank_final garndatenbank_final_enduser1 - Passwort: lkE0dhc9I
+- \c garndatenbank_final garndatenbank_final_enduser2 - Passwort: OqTzTUvKt
+- \c garndatenbank_final garndatenbank_final_enduser3 - Passwort: TKo0dJXQK
  
 
 ## 3.2 Beispielabfragen und Views
