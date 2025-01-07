@@ -332,6 +332,8 @@ Enduser1 hat folgende Rechte:
 - Berechtigung zum Abrufen, Einfügen, Ändern und Löschen von Daten in allen Tabellen,
 - Berechtigung, alle Rechte weiterzugeben.
 
+Enduser2 hat zunächst keine Rechte, bekommt dann vom projectadmin das Recht, alle Tabellen abzufragen.
+
 Zusätzlich haben wir eine weitere Benutzerrolle erstellt. Unser Enduser3 hat nur ein Leserecht auf unsere Datenbank.
 
 Alle Abfragen und Befehle der verschiedenen User sowie deren Rollen und Rechte sind unter Rollenkonzepte und Rechteverwaltung zu finden
