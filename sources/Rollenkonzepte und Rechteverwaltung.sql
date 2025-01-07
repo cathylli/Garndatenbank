@@ -1,21 +1,32 @@
 -- Rechte für projectadmin:
-GRANT CONNECT ON DATABASE garndatenbank TO garndatenbank_projectadmin;
+GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_projectadmin;
 
-GRANT TEMP ON DATABASE garndatenbank TO garndatenbank_projectadmin;
+GRANT TEMP ON DATABASE garndatenbank_final TO garndatenbank_final_projectadmin;
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO garndatenbank_projectadmin;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO garndatenbank_final_projectadmin;
 
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO garndatenbank_projectadmin;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO garndatenbank_final_projectadmin;
 
- GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_projectadmin WITH GRANT OPTION;
- -- unsicher GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO garndatenbank_projectadmin WITH GRANT OPTION;
+GRANT CREATE ON SCHEMA public TO garndatenbank_final_projectadmin;
+
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_projectadmin WITH GRANT OPTION;
+
 
 
 
 -- Rechte für enduser1:
-GRANT CONNECT ON DATABASE garndatenbank TO garndatenbank_projectadmin;
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO garndatenbank_enduser1;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO garndatenbank_enduser1;
+GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_enduser1;
+GRANT USAGE ON SCHEMA public TO garndatenbank_final_enduser1;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser1 WITH GRANT OPTION;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO garndatenbank_final_enduser1 WITH GRANT OPTION;
+REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_enduser1;
+
+
+-- Rechte für enduser2:
+GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_enduser2;
+
+
+
 
 -- Befehle für `projectadmin`
 -- Teste, ob `projectadmin` Tabellen erstellen kann
@@ -37,33 +48,68 @@ DELETE FROM TestTabelle WHERE TestID = 1;
 
 -- Beispiel für Abfragen ohne Rechte 
 CREATE ROLE new_user WITH LOGIN PASSWORD 'password';
-DROP DATABASE garndatenbank;
+DROP DATABASE garndatenbank_final;
 
 -- Beispiel für enduser1
--- Teste, ob `enduser1` einen Datensatz einfügen kann (sollte nicht funktionieren)
+-- Teste, ob `enduser1` einen Datensatz einfügen kann 
 INSERT INTO TestTabelle (TestName) VALUES ('Test3');
 
--- Teste, ob `enduser1` einen Datensatz ändern kann (sollte nicht funktionieren)
+-- Teste, ob `enduser1` einen Datensatz ändern kann 
 UPDATE TestTabelle SET TestName = 'TestUpdatedByEndUser' WHERE TestID = 2; 
 
--- Teste, ob `enduser1` einen Datensatz löschen kann (sollte nicht funktionieren)
+-- Teste, ob `enduser1` einen Datensatz löschen kann 
 DELETE FROM TestTabelle WHERE TestID = 2; 
+
+UPDATE Hersteller
+SET Name = 'Lana Grossa'
+WHERE Hersteller_ID = 1;
 
 /* Befehl für die Aufgabe "Verbinden Sie sich mit Ihrer Datenbank als projectadmin (an der Kommandozeile mit Befehl \c databasename username) und vergeben Sie als projectadmin an enduser2 das Recht, alle Tabellen per SELECT abzufragen.
 Zeigen Sie danach beispielhaft, dass enduser2 nun Tabellen abfragen kann. Entziehen Sie enduser1 dieses Recht wieder und zeigen Sie, dass enduser1 die Tabellen nun nicht mehr abfragen kann." */
 
-GRANT CONNECT ON DATABASE garndatenbank TO garndatenbank_enduser2;
-GRANT SELECT ON ALL TABLES IO garndatenbank_enduser2;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO garndatenbank_enduser2;
+GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_enduser2;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser2;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO garndatenbank_final_enduser2;
 
 SELECT * FROM testtabelle;
 
 
 -- entziehen des rechtes:
-REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM garndatenbank_enduser2;
+REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_enduser2;
+
 SELECT * FROM testtabelle;
 
-\c garndatenbank garndatenbank_owner vxlqsGUoD
-\c garndatenbank garndatenbank_projectadmin GgDErCNs8
-\c garndatenbank garndatenbank_enduser1 z75Im71iD
-\c garndatenbank garndatenbank_enduser2 9dmYAdv5r
+
+-- AUfgabe 4
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser2;
+SELECT * FROM testtabelle;
+
+REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_enduser2;
+
+-- wechsel des users zu enduser 2 
+SELECT * FROM testtabelle;
+
+
+-- Zusätzlicher Benutzer, der bei unserer Datenbank nur Leserechte hat
+
+-- Verbindung zur Datenbank erlauben
+GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_enduser3;
+
+-- Leserechte (SELECT) auf alle Tabellen im Schema public gewähren
+GRANT USAGE ON SCHEMA public TO garndatenbank_final_enduser3; -- Erlaubt Zugriff auf das Schema
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser3;
+
+-- 
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO garndatenbank_final_enduser3;
+
+
+
+-- Wechsel der Nutzer 
+
+\c garndatenbank_final garndatenbank_final_owner 
+\c garndatenbank_final garndatenbank_final_projectadmin 
+\c garndatenbank_final garndatenbank_final_enduser1 
+\c garndatenbank_final garndatenbank_final_enduser2 
+
+
+
