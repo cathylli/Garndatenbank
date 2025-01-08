@@ -174,14 +174,14 @@ Neu hinzugefügte Tabellen:
 Veränderte Tabellen:
 ![Garn_id](sources/Garn_id.png)
 
-- Hersteller wird Garn hinzugefügt, welches als Fremdschlüssel auf die Tabelle Hersteller verweist 
-- direkte Verknüpfung jedes Garns mit einem spezifischen Hersteller
+- 'Hersteller' wird 'Garn' hinzugefügt, welches als Fremdschlüssel auf die Tabelle 'Hersteller' verweist 
+- Direkte Verknüpfung jedes Garns mit einem spezifischen Hersteller
 
 ![Garn & Hersteller](sources/Garn_+_Hersteller.png)
 
 ![Farbgebung](sources/Farbgebung.png)
-- Farbgebung bleibt erhalten, Farbe wurde zu Farbnamen umbenannt
-- Nun in verbindung mit Herstellerfarbbezeichung, um allgemeine Farbnamen aus mit herstellerspezifischen Farbbezeichnungen zu kombinieren 
+- 'Farbgebung' bleibt erhalten, 'Farbe' wurde zu 'Farbnamen' umbenannt
+- 'Farbgebung' in Verbindung mit 'Herstellerfarbbezeichung', um allgemeine Farbnamen aus mit herstellerspezifischen Farbbezeichnungen zu kombinieren 
 
 ![Farbgebung & HFB](sources/Farbgebung_+_HFB.png)
 
@@ -190,8 +190,8 @@ Veränderte Tabellen:
 ![Nadelstärken & Anleitung](sources/Nadelstärken_+_Anleitung.png)
 
 ![Projekt_Garn](sources/Projekt_Garn.png)
-- Garn_id wurde entfernt
-- Optimiert durch die Verknüpfung mit Herstellerfarbbezeichnung, um Farbinformationen auf Projektebene einzubeziehen
+- 'Garn_id' wurde entfernt
+- Optimiert durch die Verknüpfung mit 'Herstellerfarbbezeichnung', um Farbinformationen auf Projektebene einzubeziehen
 ![Projekt_Garn & HFB](sources/Projekt_Garn_+_HFB.png)
 
 
