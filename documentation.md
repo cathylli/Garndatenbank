@@ -319,11 +319,11 @@ Im letzten Schritt wurde mit ChatGPT für jede Tabelle einzeln die Primärschlü
 <small>Autor: Ngoc Anh Anna Tran</small>
 
 Für die Datenbank haben wir vier verschiedene Benutzerrollen mit spezifischen Berechtigungen erstellt. Die Benutzer wurden über die HTW-Datenbank OCEAN angelegt und mit unterschiedlichen Rechten ausgestattet.
-
+  
 Um auf die Datenbank zu kommen, muss man folgenden Connection String auf PostgreSQL eingeben:  
->psql -U garndatenbank_final_enduser1 -h psql.f4.htw-berlin.de -p 5432 -d garndatenbank_final  
+-psql -U garndatenbank_final_enduser1 -h psql.f4.htw-berlin.de -p 5432 -d garndatenbank_final  
 Danach muss folgendes Passwort eingegeben werden:  
->lkE0dhc9I
+-lkE0dhc9I
 
 ![User der Datenbank](sources/User.png)  
 
