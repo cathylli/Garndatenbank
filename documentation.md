@@ -322,7 +322,7 @@ Für die Datenbank haben wir vier verschiedene Benutzerrollen mit spezifischen B
 
 Um auf die Datenbank zu kommen, muss man folgenden Connection String auf PostgreSQL eingeben: psql -U s0589913 -h psql.f4.htw-berlin.de -p 5432 -d garndatenbank_final
 
-![User der Datenbank](https://gitlab.rz.htw-berlin.de/Catharina.Hoppensack/garndatenbank/-/raw/main/sources/User.png?ref_type=heads)
+![User der Datenbank](https://gitlab.rz.htw-berlin.de/Catharina.Hoppensack/garndatenbank/-/raw/main/sources/User.png)
 
 
 Projektadmin hat folgende Rechte:
@@ -341,12 +341,12 @@ Enduser2 hat zunächst keine Rechte, bekommt dann vom projectadmin das Recht, al
 
 Zusätzlich haben wir eine weitere Benutzerrolle erstellt. Unser Enduser3 hat nur ein Leserecht auf unsere Datenbank.
 
-Die Abfragen und Befehle, Tests der Rechte sowie die Ergebnisse der verschiedenen User sind im Ordner "sources" unter "Rollenkonzepte und Rechteverwaltung" dokumentiert.
+Die Abfragen und Befehle, Tests der Rechte sowie die Ergebnisse der verschiedenen User sind im Ordner "sources" unter "Rollenkonzepte und Rechteverwaltung" dokumentiert. Mit den Abfragen, können die Rechte für die 4 Benutzer getestet werden.
 
 
 Mit den folgenden Befehlen und Passwörtern kann man die User wechseln:
 
-- \c garndatenbank_final garndatenbank_final_owner - Passwort: s90lRvykF
+
 - \c garndatenbank_final garndatenbank_final_projectadmin - Passwort: 4uJNxvYwv
 - \c garndatenbank_final garndatenbank_final_enduser1 - Passwort: lkE0dhc9I
 - \c garndatenbank_final garndatenbank_final_enduser2 - Passwort: OqTzTUvKt
