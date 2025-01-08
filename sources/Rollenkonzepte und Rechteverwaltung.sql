@@ -1,45 +1,4 @@
--- Zu Bgeinn als Owner anmelden und die Rechte für alle Benutzer außer dem Owner entziehen  
-REVOKE ALL ON DATABASE garndatenbank_final FROM garndatenbank_final_projectadmin;
-REVOKE ALL ON DATABASE garndatenbank_final FROM garndatenbank_final_enduser1;
-REVOKE ALL ON DATABASE garndatenbank_final FROM garndatenbank_final_enduser2;
-REVOKE ALL ON DATABASE garndatenbank_final FROM garndatenbank_final_enduser3;
-
-REVOKE ALL ON SCHEMA public FROM garndatenbank_final_projectadmin;
-REVOKE ALL ON SCHEMA public FROM garndatenbank_final_enduser1;
-REVOKE ALL ON SCHEMA public FROM garndatenbank_final_enduser2;
-REVOKE ALL ON SCHEMA public FROM garndatenbank_final_enduser3;
-
-REVOKE ALL ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_projectadmin;
-REVOKE ALL ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_enduser1;
-REVOKE ALL ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_enduser2;
-REVOKE ALL ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_enduser3;
-
-REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM garndatenbank_final_projectadmin;
-REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM garndatenbank_final_enduser1;
-REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM garndatenbank_final_enduser2;
-REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM garndatenbank_final_enduser3;
-
-REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM garndatenbank_final_projectadmin;
-REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM garndatenbank_final_enduser1;
-REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM garndatenbank_final_enduser2;
-REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM garndatenbank_final_enduser3;
-
-
-REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_projectadmin;
-REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_enduser1;
-REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_enduser2;
-REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_enduser3;
-
-
-REVOKE ALL ON DATABASE garndatenbank_final FROM public;
-REVOKE ALL ON SCHEMA public FROM public;
-REVOKE ALL ON ALL TABLES IN SCHEMA public FROM public;
-REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM public;
-REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM public;
-
-
-
--- Als Owner Rechte an projectadmin geben:
+-- Als Owner haben wir folgende Rechte an projectadmin geben:
 GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_projectadmin;
 
 GRANT TEMP ON DATABASE garndatenbank_final TO garndatenbank_final_projectadmin;
@@ -54,15 +13,28 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_projectadmin 
 
 
 
-
--- Als Owner Rechte an enduser1:
+-- Als Owner haben wir folgende Rechte an enduser1 gegeben:
 GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_enduser1;
 GRANT USAGE ON SCHEMA public TO garndatenbank_final_enduser1;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser1 WITH GRANT OPTION;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO garndatenbank_final_enduser1 WITH GRANT OPTION;
 REVOKE CREATE ON SCHEMA public FROM garndatenbank_final_enduser1;
 
+--Als Owner haben wir folgende Rechte an enduser3 gegeben:
+-- Zusätzlicher Benutzer, der bei unserer Datenbank nur Leserechte hat
 
+-- Verbindung zur Datenbank erlauben
+GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_enduser3;
+
+-- Leserechte (SELECT) auf alle Tabellen im Schema public gewähren
+GRANT USAGE ON SCHEMA public TO garndatenbank_final_enduser3; -- Erlaubt Zugriff auf das Schema
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser3;
+-- 
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO garndatenbank_final_enduser3;
+
+
+
+-- Beispiel Befehel als Projektadmin 
 -- Als Projectadmin Rechte an enduser2 geben:
 GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_enduser2;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser2;
@@ -93,6 +65,29 @@ CREATE ROLE new_user WITH LOGIN PASSWORD 'password';
 DROP DATABASE garndatenbank_final;
 
 
+-- Beispiel Befehle für enduser1
+
+-- Abrufen von allen Datensätzen aus der Tabelle Hersteller
+SELECT * FROM Hersteller;
+
+-- Einfügen eines neuen Herstellers
+INSERT INTO Hersteller (Hersteller_ID, Name)
+VALUES (51, 'TestHersteller');
+
+-- Aktualisieren des Namens eines bestehenden Herstellers
+UPDATE Hersteller
+SET Name = 'Geänderter Hersteller'
+WHERE Hersteller_ID = 51;
+
+-- Löschen eines Herstellers
+DELETE FROM Hersteller
+WHERE Hersteller_ID = 51;
+
+-- Versuch, eine Spalte zur Tabelle Hersteller hinzuzufügen (Befehl sollte nicht funktionieren)
+ALTER TABLE Hersteller
+ADD COLUMN Adresse VARCHAR(255);
+
+
 /* Befehl für die Aufgabe "Verbinden Sie sich mit Ihrer Datenbank als projectadmin (an der Kommandozeile mit Befehl \c databasename username) und vergeben Sie als projectadmin an enduser2 das Recht, alle Tabellen per SELECT abzufragen.
 Zeigen Sie danach beispielhaft, dass enduser2 nun Tabellen abfragen kann. Entziehen Sie enduser1 dieses Recht wieder und zeigen Sie, dass enduser1 die Tabellen nun nicht mehr abfragen kann." */
 
@@ -119,28 +114,10 @@ REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM garndatenbank_final_enduser2;
 SELECT * FROM testtabelle;
 
 
--- Zusätzlicher Benutzer, der bei unserer Datenbank nur Leserechte hat
-
--- Verbindung zur Datenbank erlauben
-GRANT CONNECT ON DATABASE garndatenbank_final TO garndatenbank_final_enduser3;
-
--- Leserechte (SELECT) auf alle Tabellen im Schema public gewähren
-GRANT USAGE ON SCHEMA public TO garndatenbank_final_enduser3; -- Erlaubt Zugriff auf das Schema
-GRANT SELECT ON ALL TABLES IN SCHEMA public TO garndatenbank_final_enduser3;
-
--- 
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO garndatenbank_final_enduser3;
-
-
-
 -- Befehl um Nutzer zu Wechseln 
-
-\c garndatenbank_final garndatenbank_final_owner s90lRvykF
 \c garndatenbank_final garndatenbank_final_projectadmin 4uJNxvYwv
 \c garndatenbank_final garndatenbank_final_enduser1 lkE0dhc9I
 \c garndatenbank_final garndatenbank_final_enduser2 OqTzTUvKt
 \c garndatenbank_final garndatenbank_final_enduser3 TKo0dJXQK
-
-
 
 
