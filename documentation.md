@@ -6,7 +6,7 @@
   - [1.4 ER-Diagramm und Kurzerläuterung](#14-er-diagramm-und-kurzerläuterung)
 - [2 Implementierung](#2-implementierung)
   - [2.1 Normalisierung](#21-normalisierung)
-  - [2.2 Relationsschema & Datenbankschema](#22-relationsschema-&-datenbankschema)
+  - [2.2 Relationsschema & Datenbankschema](#22-relationsschema-datenbankschema)
   - [2.3 SQL-Dump File](#23-sql-dump-file)
     - [2.3.1 Constraints](#231-constraints)
     - [2.3.2 Erhebung der Datensätze](#232-erhebung-der-datensätze)
